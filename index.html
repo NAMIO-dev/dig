@@ -155,6 +155,19 @@ span.mt,span.ms{display:block}
 .angles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .angles .ph{border:1px solid #141414;border-radius:2px}
 .angles .cap{display:block;margin-top:4px}
+.zb{display:block;width:100%;position:relative}
+.zi{position:absolute;right:4px;bottom:4px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;background:#FAFAF8;border:1px solid #141414;border-radius:2px;pointer-events:none}
+.zi svg{width:12px;height:12px}
+.zm{position:absolute;inset:0;z-index:25;background:#141414;color:#FAFAF8;display:flex;flex-direction:column;touch-action:none}
+.zbar,.zfoot{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:8px}
+.zbar{padding-left:16px}
+.zc{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#FAFAF8}
+.zx,.zn{width:45px;height:45px;display:flex;align-items:center;justify-content:center;flex:none}
+.zx svg,.zn svg{width:24px;height:24px}
+.zn[aria-disabled="true"]{opacity:.35}
+.zpic{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.zpic .ph{width:100%;max-height:100%}
+.app .zm button:focus-visible{outline:2px solid #FF4F00;outline-offset:-2px}
 .mt14{margin-top:14px}
 .mt8{margin-top:8px}
 .spec{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#3E3C38;margin-top:10px}
@@ -711,7 +724,7 @@ span.mt,span.ms{display:block}
 <div class="facts"><sc-for list="{{det.facts}}" as="f" hint-placeholder-count="2"><div class="fact"><span class="fk">{{f.k}}</span><span class="fv">{{f.v}}</span></div></sc-for></div>
 <div class="pass"><p class="lbl">{{det.passKick}}</p><div class="facts"><sc-for list="{{det.stops}}" as="p" hint-placeholder-count="3"><div class="fact"><span class="fk">{{p.k}}</span><span class="fv">{{p.v}}</span></div></sc-for></div><p class="cap">{{det.passLine}}</p></div>
 <p class="lbl lab">The piece</p>
-<div class="angles"><sc-for list="{{det.angles}}" as="p" hint-placeholder-count="3"><figure><span class="ph"><span class="fr"><img class="strip" src="{{p.url}}" alt="{{p.alt}}" draggable="false" style="width: {{p.width}}; left: {{p.left}}"></span></span><figcaption class="cap">{{p.cap}}</figcaption></figure></sc-for></div>
+<div class="angles"><sc-for list="{{det.angles}}" as="p" hint-placeholder-count="3"><figure><button class="zb" aria-label="{{p.zoomLabel}}" onClick="{{p.zoom}}"><span class="ph"><span class="fr"><img class="strip" src="{{p.url}}" alt="{{p.alt}}" draggable="false" style="width: {{p.width}}; left: {{p.left}}"></span></span><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true"><path d="M14 4 H20 V10 M20 4 L13 11 M10 20 H4 V14 M4 20 L11 13"></path></svg></span></button><figcaption class="cap">{{p.cap}}</figcaption></figure></sc-for></div>
 <p class="spec">{{det.spec}}</p>
 <div class="flbox">
 <p class="lbl">{{det.flHead}}</p>
@@ -1007,6 +1020,13 @@ span.mt,span.ms{display:block}
 </sc-if>
 </section>
 </sc-if>
+<sc-if value="{{zoomOn}}" hint-placeholder-val="{{ false }}">
+<div class="zm" role="dialog" aria-modal="true" aria-label="{{zm.label}}" onKeyDown="{{zm.onKey}}" onTouchStart="{{zm.down}}" onTouchEnd="{{zm.up}}" onTouchCancel="{{zm.cancel}}">
+<div class="zbar"><span class="zc">{{zm.count}}</span><button class="zx" aria-label="Close" onClick="{{zm.shut}}"><svg viewBox="0 0 24 24" fill="none" stroke="#FAFAF8" stroke-width="1.8" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg></button></div>
+<button class="zpic" aria-label="Close the picture" onClick="{{zm.close}}"><span class="ph"><span class="fr"><img class="strip" src="{{zm.ph.url}}" alt="{{zm.ph.alt}}" draggable="false" style="width: {{zm.ph.width}}; left: {{zm.ph.left}}"></span></span></button>
+<div class="zfoot"><button class="zn" aria-label="Previous picture" aria-disabled="{{zm.prevOff}}" onClick="{{zm.prev}}"><svg viewBox="0 0 24 24" fill="none" stroke="#FAFAF8" stroke-width="1.8" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></button><span class="zc">{{zm.cap}}</span><button class="zn" aria-label="Next picture" aria-disabled="{{zm.nextOff}}" onClick="{{zm.next}}"><svg viewBox="0 0 24 24" fill="none" stroke="#FAFAF8" stroke-width="1.8" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg></button></div>
+</div>
+</sc-if>
 <div class="toastz" aria-live="polite">
 <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div class="toast"><sc-if value="{{toast.hasAv}}" hint-placeholder-val="{{ false }}"><img class="tav" src="{{toast.av}}" alt=""></sc-if><div><p class="t1">{{toast.text}}</p><p class="t2">{{toast.sub}}</p></div></div></sc-if>
 </div>
@@ -1029,6 +1049,9 @@ const AVS = [
 // Taste for every like other people give your pieces and your comments. Never from spending, never taken back. TOMORROW is the piece a Scout sees the night before it lands in Fresh.
 const RANKS = [['Digger',0,'The basics','Fresh, Likes and First Look.'],['Scout',300,'Early Fresh',"One of tomorrow's eight, tonight."],['Curator',750,'Early Fresh ×3',"Three of tomorrow's eight, tonight."],['Tastemaker',1500,'Early Fresh ×8',"All of tomorrow's eight, tonight."]];
 const PAY = {post:10, answer:5, call:25, got:1};
+// Good eye (his "do A", 12-17): a First Look answer that sits with the middle of the group earns EYE.pay on top of the
+// flat answer pay. Never for the dollars, and no number of the group is shown. Under EYE.min answers nothing is judged.
+const EYE = {min:10, pay:3};
 const TOMORROW = 'rattan';
 const FACE = {halter:[38.58,23.31,22,16.5,1],jacket:[40.25,14.93,20.13,15.10,1],jeans:[51.18,28.68,10.08],shift:[50.37,19.67,11.84],mules:[49.94,27.95,10.08],beaded:[50.49,45.95,10.47],cuff:[50.55,23.65,20.44],guayabera:[50.77,30.04,16.36],slip:[51.04,26.78,10.93],skirt:[50.45,21.24,11.03],cardigan:[50.07,32.41,15.11],flares:[50.76,21.05,11.96],camp:[50.27,19.56,16.14],sailor:[50.39,14.27,12.77],dots:[50.37,34.51,9.61],maryjane:[50.98,22.12,10.59],rattan:[50.89,28.63,12.35],shell:[50.38,25.42,17.56]};
 const DEF = ['FRONT','BACK','TAG'];
@@ -1187,7 +1210,7 @@ const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const STARTERS = ['sunny','kitty','blob'];
 const DEMO = () => ({
   tab:'home', feed:'fresh', liked:{shift:1, guayabera:1}, likeOrder:['guayabera','shift'], passed:{}, bought:{guayabera:{price:46, total:57.8, ship:true, state:'held'}}, sold:{}, pi:0, hint:true,
-  dx:0, dy:0, trans:'none', fly:'', stack:[], sheet:null, crates:[{id:'c1', name:'Going out', ks:['shift','guayabera'], shared:false}], crSeq:1, crSheet:null, crName:'', crDel:'', votes:{}, never:{}, sl:0, pull:0, pullTr:'none', follows:{'rosie.finds':1, 'mia.305':1},
+  dx:0, dy:0, trans:'none', fly:'', stack:[], sheet:null, crates:[{id:'c1', name:'Going out', ks:['shift','guayabera'], shared:false}], crSeq:1, crSheet:null, crName:'', crDel:'', votes:{}, never:{}, sl:0, pull:0, pullTr:'none', zoom:null, follows:{'rosie.finds':1, 'mia.305':1},
   taste:285, neverCount:2, voteCount:8, callCount:2, unlocked:{sunny:1, kitty:1, blob:1}, myAv:'sunny',
   inbox:{}, inboxSeen:false, ibTab:'activity', threads:THREADS0(), threadOrder:['cardigan', 'guayabera'], toast:null, pop:'', posts:[], comments:{shift:[{by:'your.closet', fl:false, text:'That print with white boots. Done.', likes:6}]}, cliked:{}, cmSim:{shift:1}, postPaid:false, draft:'',
   post:null, nextCode:422, ip:0, ianim:'', issueSeen:false, stampShown:false, dig:'', digPaid:false, digSeen:false, dgSheet:false, run:6, best:12, rest:0, worn:{cardigan:14, flares:9}, no:41, fback:{'rosie.finds':1, 'mia.305':1, 'abuela.attic':1}, asks:{}, askSheet:null, askIn:{}, ansSheet:null, thanked:{},
@@ -1337,7 +1360,7 @@ class Component extends DCLogic {
 
   // ---------- flow ----------
   hideHint() { if (this.s.hint) this.set({hint:false}); }
-  go(tab) { const u = {tab, stack:[], sheet:null, crSheet:null, crName:'', dgSheet:false, askSheet:null, ansSheet:null, post:null}; if (tab === 'inbox') u.inboxSeen = true; if (tab !== 'home' && this.s.feed === 'issue') u.stampShown = true; this.set(u); }
+  go(tab) { const u = {tab, stack:[], zoom:null, sheet:null, crSheet:null, crName:'', dgSheet:false, askSheet:null, ansSheet:null, post:null}; if (tab === 'inbox') u.inboxSeen = true; if (tab !== 'home' && this.s.feed === 'issue') u.stampShown = true; this.set(u); }
   setFeed(f) {
     const u = {feed:f, pi:0};
     if (this.s.feed === 'issue' && f !== 'issue') u.stampShown = true;
@@ -1409,8 +1432,8 @@ class Component extends DCLogic {
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { this.lastDrag = Date.now(); this.iGo(this.s.ip + (dx < 0 ? 1 : -1)); }
   }
   seePage() { this.set({tab:'home', stack:[], sheet:null, post:null, feed:'issue', ip:MY_PAGE, ianim:'', issueSeen:true, stampShown:true}); }
-  push(o) { this.set({stack:this.s.stack.concat([o]), draft:'', sl:0, pull:0, pullTr:'none'}); }
-  back() { const st = this.s.stack.slice(0, -1), u = {stack:st, draft:'', sl:0, pull:0, pullTr:'none'}; if (!st.length && this.s.tab === 'inbox') u.inboxSeen = true; this.set(u); }
+  push(o) { this.set({stack:this.s.stack.concat([o]), draft:'', sl:0, pull:0, pullTr:'none', zoom:null}); }
+  back() { if (this.zoomUp()) { this.zoomClose(); return; } const st = this.s.stack.slice(0, -1), u = {stack:st, draft:'', sl:0, pull:0, pullTr:'none'}; if (!st.length && this.s.tab === 'inbox') u.inboxSeen = true; this.set(u); }
   setTop(u) { const st = this.s.stack.slice(); st[st.length - 1] = Object.assign({}, st[st.length - 1], u); this.set({stack:st}); }
   openDet(k) { this.hideHint(); this.push({t:'det', k}); }
   openEarly() { if (Date.now() - this.lastDrag < 300) return; this.openDet(TOMORROW); }
@@ -1475,8 +1498,57 @@ class Component extends DCLogic {
   // The private vote: what would you pay? Only the poster sees the answers.
   vote(k, v) {
     if (this.s.votes[k] || !v) return;
+    const eye = this.eyeHit(this.piece(k), v);
     this.set({votes:this.with('votes', k, v), voteCount:this.s.voteCount + 1, sl:0});
-    this.addTaste(5); this.checkUnlocks();
+    this.addTaste(PAY.answer + (eye ? EYE.pay : 0)); this.checkUnlocks();
+    if (eye) this.toast('Good eye.', '+' + EYE.pay + ' Taste. Your answer sat with the middle of the group.');
+  }
+  // The middle is the band that holds the middle answer (not the average, which one wild number can drag). An open-ended
+  // band is held to a span (down to half its top, or one band-width up), so a far number is never a good eye.
+  eyeIn(pc) { const a = pc.votes; return !!a && a[0] + a[1] + a[2] >= EYE.min; }
+  eyeHit(pc, v) {
+    const a = pc.votes, b = pc.bands; if (!v || !b || !this.eyeIn(pc)) return false;
+    const n = a[0] + a[1] + a[2], mid = a[0] * 2 >= n ? 0 : (a[0] + a[1]) * 2 >= n ? 1 : 2;
+    return mid === 0 ? v >= b[0] / 2 && v < b[0] : mid === 1 ? v >= b[0] && v <= b[1] : v > b[1] && v <= b[1] * 2 - b[0];
+  }
+  // The piece's pictures open full screen (his word, 12-17). The viewer is not a page: a tap, Back, Escape or a pull down
+  // closes it and the piece stays where it was; a sideways swipe or the arrows step. Nothing of it is saved.
+  zoomUp() { const s = this.s, top = s.stack[s.stack.length - 1]; return !!(s.zoom && top && top.t === 'det' && top.k === s.zoom.k); }
+  zFocus(sel, i) {
+    if (typeof document === 'undefined' || !document.querySelectorAll) return;
+    try { const el = document.querySelectorAll(sel)[i || 0]; if (el && el.focus) el.focus({preventScroll:true, focusVisible:!!this.zkey}); } catch (e) {}
+  }
+  zoomOpen(k, i, e) {
+    if (Date.now() - this.lastDrag < 300) return;
+    this.zkey = !!(e && e.detail === 0); this.zt = null; this.zsw = 0; // a click with no press behind it came from the keyboard: only then the focus shows its ring
+    this.set({zoom:{k, i}});
+    this.later(() => this.zFocus('.zm .zx'), 0);
+  }
+  zoomStep(d) { const z = this.s.zoom; if (!z) return; const i = clamp(z.i + d, 0, this.piece(z.k).slices.length - 2); if (i !== z.i) this.set({zoom:{k:z.k, i}}); }
+  zoomClose() { const z = this.s.zoom; if (!z) return; this.set({zoom:null}); this.later(() => this.zFocus('.angles .zb', z.i), 0); }
+  zDown(e) { const p = this.dPt(e); this.zt = {x:p.x, y:p.y}; }
+  zUp(e) {
+    const t = this.zt; this.zt = null; if (!t || !this.s.zoom) return;
+    const p = this.dPt(e), dx = p.x - t.x, dy = p.y - t.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { this.zsw = Date.now(); this.zoomStep(dx < 0 ? 1 : -1); }
+    else if (dy > 70 && dy > Math.abs(dx)) { this.zsw = Date.now(); this.zoomClose(); }
+  }
+  zKey(e) {
+    const k = e && e.key, stop = () => { if (e.preventDefault) e.preventDefault(); };
+    if (k === 'Escape') { stop(); this.zoomClose(); }
+    else if (k === 'ArrowRight' || k === 'ArrowLeft') { stop(); this.zoomStep(k === 'ArrowRight' ? 1 : -1); }
+    else if (k === 'Tab' && typeof document !== 'undefined' && document.querySelectorAll) { // the keyboard stays inside the viewer
+      const bs = Array.prototype.slice.call(document.querySelectorAll('.zm button')), at = bs.indexOf(document.activeElement);
+      if (bs.length) { stop(); this.zkey = true; this.zFocus('.zm button', (at + (e.shiftKey ? -1 : 1) + bs.length) % bs.length); }
+    }
+  }
+  zmV() {
+    const z = this.zoomUp() ? this.s.zoom : {k:'halter', i:0}, pc = this.piece(z.k), n = pc.slices.length - 1, i = clamp(z.i, 0, n - 1);
+    return {ph:this.ph(pc, i), count:(i + 1) + ' OF ' + n, cap:'0' + (i + 1) + ' \u00b7 ' + pc.labels[i],
+      label:pc.title + ', picture ' + (i + 1) + ' of ' + n + ', ' + pc.labels[i].toLowerCase() + '. Full screen.',
+      prevOff:i ? 'false' : 'true', nextOff:i < n - 1 ? 'false' : 'true', prev:() => this.zoomStep(-1), next:() => this.zoomStep(1),
+      close:() => { if (Date.now() - (this.zsw || 0) < 300) return; this.zoomClose(); }, shut:() => this.zoomClose(), // the click a swipe can leave behind does not close
+      onKey:e => this.zKey(e), down:e => this.zDown(e), up:e => this.zUp(e), cancel:() => { this.zt = null; }};
   }
   slide(e) { const i = clamp(Math.round(+(e && e.target ? e.target.value : e)) || 0, 0, STOPS.length); if (i !== this.s.sl) this.set({sl:i}); }
   // Pull the piece's page down from its top to go back. Touch arrives as touch events (a pointer stream is cancelled when the page scrolls); the mouse as pointer events.
@@ -1814,7 +1886,7 @@ class Component extends DCLogic {
   detV(k) {
     const s = this.s, pc = this.piece(k), other = !pc.mine, voted = s.votes[k], nev = !!s.never[k];
     const last = pc.slices.length - 1, mag = this.ph(pc, last);
-    const angles = pc.slices.slice(0, last).map((x, i) => Object.assign(this.ph(pc, i), {cap:'0' + (i + 1) + ' · ' + pc.labels[i]}));
+    const angles = pc.slices.slice(0, last).map((x, i) => { const o = this.ph(pc, i); return Object.assign(o, {cap:'0' + (i + 1) + ' · ' + pc.labels[i], zoom:e => this.zoomOpen(k, i, e), zoomLabel:o.alt + ' Open full screen.'}); });
     const pg = ISSUE.pages.findIndex(p => p.k === k), po = s.posts.find(x => x.key === k);
     const facts = [['Fresh', pc.early ? 'Lands tomorrow at 9. You see it tonight.' : ''], ['Styled', pc.kind], ['In print', pg >= 0 ? 'Issue ' + ISSUE.no + ' · page ' + (pg + 1) : ''],
       ['Issue', po && po.issue ? 'Entered for Issue ' + NEXT.no + ' · ' + NEXT.title : '']].filter(f => f[1]).map(f => ({k:f[0], v:f[1]}));
@@ -1826,7 +1898,7 @@ class Component extends DCLogic {
       [{k:'Worn', v:wn ? wn + (wn === 1 ? ' time' : ' times') + (s.dig === k ? ' \u00b7 today, for ' + this.dg().title : '') : 'No worn mark yet. A daily dig answer adds one.'}]);
     const BANDS = this.bandLabels(pc), sl = voted ? 0 : s.sl, sv = sl ? STOPS[sl - 1] : 0;
     let result = '', rows = [], ownNote = '';
-    if (other && voted) result = 'You said ' + callLabel(voted) + '. Only the poster sees the answers.';
+    if (other && voted) result = 'You said ' + callLabel(voted) + '.' + (this.eyeHit(pc, voted) ? ' Good eye: you sat with the middle of the group.' : this.eyeIn(pc) ? '' : ' Too few answers yet for a Good eye.') + ' Only the poster sees the answers.';
     else if (other && nev) result = 'Thanks. Only the poster sees the answers.';
     if (!other) {
       const v = pc.votes || [0, 0, 0, 0], n = v[0] + v[1] + v[2];
@@ -2144,6 +2216,7 @@ class Component extends DCLogic {
       goHome:() => this.go('home'), goLikes:() => this.go('likes'), goInbox:() => this.go('inbox'), goProfile:() => this.go('profile'), startPost:() => this.startPost(),
       dotOn:!s.inboxSeen, inboxLabel:s.inboxSeen ? 'Inbox' : 'Inbox, new',
       detTf:s.pull ? 'translateY(' + s.pull + 'px)' : 'none', detTr:s.pullTr || 'none',
+      zoomOn:this.zoomUp(), zm:this.zmV(),
       ovDet:t === 'det', ovUser:t === 'user', ovThr:t === 'thr', thr:this.thrV(t === 'thr' ? st.k : 'cardigan'), ovPost:t === 'post' && !!s.post,
       det:this.detV(t === 'det' ? st.k : 'halter'), usr:this.usrV(t === 'user' ? st.id : 'rosie.finds'),
       pf:this.pfV(s.post || {step:'cat'}),

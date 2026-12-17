@@ -46,6 +46,7 @@
     // The first minute: Back closes the first-like sheet, steps the avatar pick back to the cover, and leaves from the cover.
     if (s.first) { a.set({first: null}); return true; }
     if (s.wel) { if (s.wel === 'av') { a.set({wel: 'cover'}); return true; } return false; }
+    if (s.zoom && typeof a.zoomUp === 'function' && a.zoomUp()) { a.zoomClose(); return true; } // a picture open full screen
     if (s.crSheet) { a.set({crSheet: null, crName: ''}); return true; }
     if (s.ansSheet) { a.set({ansSheet: null}); return true; }
     if (s.askSheet) { a.set({askSheet: null}); return true; }
