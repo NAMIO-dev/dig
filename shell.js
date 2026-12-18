@@ -47,11 +47,14 @@
     if (s.first) { a.set({first: null}); return true; }
     if (s.wel) { if (s.wel === 'av') { a.set({wel: 'cover'}); return true; } return false; }
     if (s.zoom && typeof a.zoomUp === 'function' && a.zoomUp()) { a.zoomClose(); return true; } // a picture open full screen
+    if (s.clSheet) { a.set({clSheet: null}); return true; }
     if (s.crSheet) { a.set({crSheet: null, crName: ''}); return true; }
+    if (s.tqSheet) { a.set({tqSheet: ''}); return true; }
     if (s.ansSheet) { a.set({ansSheet: null}); return true; }
     if (s.askSheet) { a.set({askSheet: null}); return true; }
     if (s.dgSheet) { a.set({dgSheet: false}); return true; }
     if (s.sheet) { a.set({sheet: null}); return true; }
+    if (s.tour === 5) { a.set({tour: 0}); return true; } // the map at the end of the walk-through
     const st = s.stack || [];
     if (st.length) {
       if (st[st.length - 1].t === 'post' && typeof a.closePost === 'function') a.closePost(); else a.back();
