@@ -67,7 +67,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#ECEAE5;-webkit-tap-hi
 .l1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .ttl{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .who{display:block;font-size:13px;color:#3E3C38;margin-top:2px}
-.end{padding:28px 22px;justify-content:center;gap:10px;touch-action:auto}
+.end{padding:28px 22px;justify-content:flex-start;gap:10px;touch-action:auto;overflow-y:auto}
+.end > :first-child{margin-top:auto}
+.end > :last-child{margin-bottom:auto}
+.end.eopen{padding:12px 22px;gap:8px}
+.endo{display:flex;gap:8px}
+.end .btn.endb{width:100%}
+.mh .mnum{display:block;font-size:104px;font-weight:700;letter-spacing:-.05em;line-height:.9;margin:0 0 8px -5px}
+.morn .btn{margin-top:12px}
+.endo .btn.sm{flex:1;min-width:0;padding:0 8px}
 .h2{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
 .body{font-size:15px;color:#3E3C38}
 .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 16px 0}
@@ -225,7 +233,9 @@ span.mt,span.ms{display:block}
 .amt input{border:0;background:transparent;font:inherit;width:100%;outline:none;color:#141414}
 .app .amt input:focus-visible{outline:none}
 .col{display:flex;flex-direction:column;gap:8px;margin-top:16px}
-.toastz{position:absolute;left:16px;right:16px;bottom:100px;z-index:30;pointer-events:none}
+.toastz{position:absolute;left:16px;right:16px;top:64px;z-index:30;pointer-events:none;display:flex;flex-direction:column;gap:6px}
+.toastz.low{top:115px}
+.toastz .pop{position:static;align-self:flex-end;margin-right:-4px}
 .toast{background:#141414;color:#FAFAF8;border-radius:2px;padding:12px 14px;display:flex;gap:12px;align-items:center}
 .tav{width:40px;height:40px;display:block;flex:none;background:#FAFAF8;border-radius:2px}
 .t1{font-size:14px;font-weight:600}
@@ -323,6 +333,21 @@ span.mt,span.ms{display:block}
 .lds{border:1px solid #141414;border-radius:2px;padding:1px 5px;background:#FAFAF8;color:#141414}
 .ldr.lk .ldt{color:#5C5A55}
 .ldr.lk .lds{border-color:#8A877F;background:transparent;color:#3E3C38}
+.pfb{width:100%;min-height:64px;text-align:left}
+.pfb .bigav{width:64px;height:64px}
+.pft{flex:1;min-width:0;display:flex;flex-direction:column}
+.pft .h2,.pft .rar{display:block}
+.pgh{margin-top:6px}
+.pgr{font-size:32px;font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.pgt{font-family:'JetBrains Mono',monospace;font-size:20px}
+.pgl .ldr{min-height:76px;padding:10px 8px 10px 10px}
+.pgl .ldt{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.pgl .lda,.pgl .lds{font-size:13px}
+.pgl .cap{font-size:13.5px;color:#3E3C38}
+.clf{margin-top:8px}
+.clp{flex:none;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px dashed #141414;border-radius:2px;background:#ECEAE5}
+.clp svg{width:18px;height:18px}
+.clh1{margin-top:6px}
 .tqs{max-height:100%;overflow-y:auto}
 .tqg{margin-top:8px}
 .tqg.t3{grid-template-columns:repeat(3,1fr)}
@@ -347,6 +372,10 @@ span.mt,span.ms{display:block}
 .welca + .cap{flex:none;margin-top:4px;margin-bottom:auto}
 .imade{padding:6px 12px 0}
 .kcause{margin-top:8px;color:#141414}
+.recl{font-size:15px;font-weight:600;letter-spacing:-.01em;margin-top:8px}
+.cmk{display:flex;gap:4px;margin-top:10px}
+.cmk i{display:block;width:18px;height:18px;border:1px solid #141414;border-radius:2px;box-sizing:border-box;background:#FAFAF8}
+.cmk i.on{background:#141414}
 .dgrow{display:flex;gap:10px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 4px;scroll-snap-type:x proximity;scroll-padding-left:16px;scrollbar-width:none}
 .dgrow::-webkit-scrollbar{display:none}
 .dga{flex:none;width:148px;scroll-snap-align:start;background:#FAFAF8;border:1px solid #141414;border-radius:2px;overflow:hidden;text-align:left}
@@ -414,6 +443,7 @@ span.mt,span.ms{display:block}
 .tmb svg{width:14px;height:14px;flex:none;color:#FF4F00}
 .fsh{animation:shUp .28s ease-out}
 .fsh .corow{margin-top:10px}
+.fsh .btn{margin-top:16px}
 .fsh .bigav{width:72px;height:72px;animation:avIn .42s ease-out .2s both}
 .shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
 .sa{display:block;border:1px solid #141414;border-radius:2px;background:#FAFAF8;padding:5px}
@@ -454,10 +484,34 @@ span.mt,span.ms{display:block}
 .clh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .cls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
 .clt{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;border:1px solid #141414;border-radius:2px;background:#FAFAF8}
-.cle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#ECEAE5}
+.cle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 3px;background:#ECEAE5}
+.ofk{font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.25;letter-spacing:.04em;text-transform:uppercase;text-align:center;color:#3E3C38}
+.ofd{flex:none;display:block;width:124px;border:1px solid #141414;border-radius:2px;background:#FAFAF8;overflow:hidden;text-align:left}
+.ofg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#141414;border-bottom:1px solid #141414}
+.ofc{display:block;aspect-ratio:3/4;background:#ECEAE5;overflow:hidden}
+.ofn{display:flex;align-items:center;gap:7px;min-height:38px;padding:0 8px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden}
+.ofn img{width:20px;height:20px;flex:none;border:1px solid #141414;border-radius:2px;background:#FAFAF8}
+.ofn span{overflow:hidden;text-overflow:ellipsis}
+.ofm{margin-top:6px}
+.wfp{position:relative;display:block;aspect-ratio:3/4;border-bottom:1px solid #141414;background:#ECEAE5;overflow:hidden}
+.wfn{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:42px;padding:4px 8px}
+.wft{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cle svg{width:18px;height:18px}
 .crl.clq{max-height:262px}
 .clx{margin-top:8px;margin-bottom:16px}
+.clw{color:#141414;font-weight:600}
+.clsh{display:block;margin-top:-14px}
+.ish{flex:none;align-self:flex-start;margin:6px 12px 0}
+.scd{position:absolute;inset:0;z-index:25;background:#ECEAE5;display:flex;flex-direction:column;padding:14px 16px 10px}
+.scp{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.sci{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border:1px solid #141414}
+.sct{width:100%;border:1px solid #141414;border-radius:2px;background:#FAFAF8;padding:18px 16px}
+.scb{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:12px}
+.scb .zx svg{width:24px;height:24px}
+.scn{color:#3E3C38;text-align:center}
+.app .scd button:focus-visible{outline:2px solid #FF4F00;outline-offset:2px}
+.eyw{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:8px}
+.clx + .clw{margin-top:-10px;margin-bottom:16px}
 .clb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:45px;margin-top:4px;padding:0 13px;border:1px solid #141414;border-radius:2px;background:#FAFAF8;font-size:15px;font-weight:600;text-align:left}
 .clb .clw{display:flex;align-items:center;gap:9px;min-width:0}
 .clb svg{width:20px;height:20px;flex:none;stroke:#141414}
@@ -496,7 +550,13 @@ span.mt,span.ms{display:block}
 <button aria-pressed="{{ibOff}}" onClick="{{onIbOff}}">{{offersLabel}}</button>
 </div>
 </sc-if>
-<sc-if value="{{notInbox}}" hint-placeholder-val="{{ true }}"><p class="meta">{{screenMeta}}</p></sc-if>
+<sc-if value="{{isProfile}}" hint-placeholder-val="{{ false }}">
+<div class="seg" role="group" aria-label="Closet">
+<button aria-pressed="{{pfCloset}}" onClick="{{onPfCloset}}">Pieces</button>
+<button aria-pressed="{{pfProgress}}" onClick="{{onPfProgress}}">Progress</button>
+</div>
+</sc-if>
+<sc-if value="{{hasMeta}}" hint-placeholder-val="{{ true }}"><p class="meta">{{screenMeta}}</p></sc-if>
 </sc-if>
 </header>
 <main class="main">
@@ -521,6 +581,7 @@ span.mt,span.ms{display:block}
 <div class="irow"><span class="ph iph"><span class="fr"><img class="strip" src="{{iss.ph.url}}" alt="{{iss.ph.alt}}" draggable="false" style="width: {{iss.ph.width}}; left: {{iss.ph.left}}"><sc-if value="{{iss.ph.av}}" hint-placeholder-val="{{ true }}"><img class="av" src="{{iss.ph.avUrl}}" alt="" style="left: {{iss.ph.avL}}; top: {{iss.ph.avT}}; width: {{iss.ph.avW}}; height: {{iss.ph.avH}}"></sc-if></span></span><p class="inum">{{iss.num}}<span class="iof">{{iss.of}}</span></p></div>
 <p class="iq">{{iss.quote}}</p>
 <sc-if value="{{iss.hasFound}}" hint-placeholder-val="{{ true }}"><div class="istrap"><p class="lbl">Found</p><p>{{iss.found}}</p></div></sc-if>
+<sc-if value="{{iss.canShare}}" hint-placeholder-val="{{ false }}"><button class="link ish" onClick="{{iss.onShare}}">Share your page</button></sc-if>
 <button class="poster iby" aria-label="{{iss.openLabel}}" onClick="{{iss.open}}"><img class="pav" src="{{iss.pAv}}" alt=""><span><span class="pn">{{iss.handle}}</span><span class="cap">{{iss.sub}}</span></span><svg class="ich" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg></button>
 </div>
 </sc-if>
@@ -564,15 +625,16 @@ span.mt,span.ms{display:block}
 <h2 class="h2">{{dg.title}}</h2>
 <p class="body">{{dg.line}}</p>
 <sc-if value="{{dg.todo}}" hint-placeholder-val="{{ true }}"><button class="btn ac" onClick="{{dg.onAnswer}}">Answer today's dig</button></sc-if>
-<sc-if value="{{dg.done}}" hint-placeholder-val="{{ false }}"><div class="dgd"><span class="ph fth"><span class="fr"><img class="strip" src="{{dg.mine.ph.url}}" alt="" draggable="false" style="width: {{dg.mine.ph.width}}; left: {{dg.mine.ph.left}}"><sc-if value="{{dg.mine.ph.av}}" hint-placeholder-val="{{ true }}"><img class="av" src="{{dg.mine.ph.avUrl}}" alt="" style="left: {{dg.mine.ph.avL}}; top: {{dg.mine.ph.avT}}; width: {{dg.mine.ph.avW}}; height: {{dg.mine.ph.avH}}"></sc-if></span></span><span class="fcb"><span class="lbl">{{dg.doneKick}}</span><span class="ldt">{{dg.mineTitle}}</span></span><button class="btn sm" aria-label="Change your answer" onClick="{{dg.onAnswer}}">Change</button></div><button class="btn mt14" onClick="{{dg.onAsk}}">{{dg.askLabel}}</button></sc-if>
+<sc-if value="{{dg.done}}" hint-placeholder-val="{{ false }}"><div class="dgd"><span class="ph fth"><span class="fr"><img class="strip" src="{{dg.mine.ph.url}}" alt="" draggable="false" style="width: {{dg.mine.ph.width}}; left: {{dg.mine.ph.left}}"><sc-if value="{{dg.mine.ph.av}}" hint-placeholder-val="{{ true }}"><img class="av" src="{{dg.mine.ph.avUrl}}" alt="" style="left: {{dg.mine.ph.avL}}; top: {{dg.mine.ph.avT}}; width: {{dg.mine.ph.avW}}; height: {{dg.mine.ph.avH}}"></sc-if></span></span><span class="fcb"><span class="lbl">{{dg.doneKick}}</span><span class="ldt">{{dg.mineTitle}}</span></span><button class="btn sm" aria-label="Change your answer" onClick="{{dg.onAnswer}}">Change</button></div><button class="btn mt14" onClick="{{dg.onAsk}}">{{dg.askLabel}}</button><button class="btn mt14" onClick="{{dg.onFit}}">{{dg.fitLabel}}</button></sc-if>
 <p class="cap">{{dg.rule}}</p>
+<div class="dgh"><p class="lbl">{{dg.ansLabel}}</p></div>
+<div class="dgrow"><sc-for list="{{dg.answers}}" as="a" hint-placeholder-count="3"><button class="dga" aria-label="{{a.label}}" onClick="{{a.open}}"><span class="ph"><span class="fr"><img class="strip" src="{{a.ph.url}}" alt="" draggable="false" style="width: {{a.ph.width}}; left: {{a.ph.left}}"><sc-if value="{{a.ph.av}}" hint-placeholder-val="{{ true }}"><img class="av" src="{{a.ph.avUrl}}" alt="" style="left: {{a.ph.avL}}; top: {{a.ph.avT}}; width: {{a.ph.avW}}; height: {{a.ph.avH}}"></sc-if></span><sc-if value="{{a.mine}}" hint-placeholder-val="{{ false }}"><span class="badge">You</span></sc-if></span><span class="tt"><span class="tn">{{a.who}}</span><span class="tp">{{a.title}}</span></span></button></sc-for></div>
 <div class="dgh"><p class="lbl">{{dg.runKick}}</p></div>
 <p class="runt">{{dg.runTitle}}</p>
 <p class="cap">{{dg.runSub}}</p>
 <div class="week" role="img" aria-label="{{dg.runLabel}}"><sc-for list="{{dg.runDays}}" as="w" hint-placeholder-count="7"><span class="wd" aria-hidden="true"><i style="background: {{w.bg}}; border-color: {{w.bd}}"></i>{{w.l}}</span></sc-for></div>
-<p class="cap">{{dg.runRule}}</p>
-<div class="dgh"><p class="lbl">{{dg.ansLabel}}</p></div>
-<div class="dgrow"><sc-for list="{{dg.answers}}" as="a" hint-placeholder-count="3"><button class="dga" aria-label="{{a.label}}" onClick="{{a.open}}"><span class="ph"><span class="fr"><img class="strip" src="{{a.ph.url}}" alt="" draggable="false" style="width: {{a.ph.width}}; left: {{a.ph.left}}"><sc-if value="{{a.ph.av}}" hint-placeholder-val="{{ true }}"><img class="av" src="{{a.ph.avUrl}}" alt="" style="left: {{a.ph.avL}}; top: {{a.ph.avT}}; width: {{a.ph.avW}}; height: {{a.ph.avH}}"></sc-if></span><sc-if value="{{a.mine}}" hint-placeholder-val="{{ false }}"><span class="badge">You</span></sc-if></span><span class="tt"><span class="tn">{{a.who}}</span><span class="tp">{{a.title}}</span></span></button></sc-for></div>
+<button class="link" aria-expanded="{{dg.howOn}}" onClick="{{dg.onHow}}">How the run works</button>
+<sc-if value="{{dg.howOn}}" hint-placeholder-val="{{ false }}"><p class="cap">{{dg.runRule}}</p></sc-if>
 <div class="dgh"><p class="lbl">A new dig every day at 9</p></div>
 <div class="dgw"><sc-for list="{{dg.week}}" as="w" hint-placeholder-count="5"><div class="dgwr {{w.cls}}"><span class="lbl">{{w.d}}</span><span class="ldt">{{w.t}}</span></div></sc-for></div>
 </div>
@@ -611,27 +673,42 @@ span.mt,span.ms{display:block}
 </button>
 </div>
 </sc-if>
+<sc-if value="{{mornOn}}" hint-placeholder-val="{{ false }}">
+<div class="card end morn">
+<p class="meta">{{mo.kick}}</p>
+<h2 class="h2 mh"><sc-if value="{{mo.hasNum}}" hint-placeholder-val="{{ true }}"><span class="mnum">{{mo.n}}</span></sc-if>{{mo.head}}</h2>
+<p class="body">{{mo.line}}</p>
+<button class="btn ac" onClick="{{mo.go}}">Start digging</button>
+</div>
+</sc-if>
 <sc-if value="{{endFresh}}" hint-placeholder-val="{{ false }}">
-<div class="card end">
-<p class="meta">Fresh · all 8 seen</p>
-<h2 class="h2">That's today's Fresh.</h2>
+<div class="card end {{day.cls}}">
+<p class="meta">Fresh · all seen</p>
+<h2 class="h2">You dug through it all.</h2>
+<sc-if value="{{day.hasEarly}}" hint-placeholder-val="{{ false }}"><button class="erow" aria-label="{{day.early.label}}" onClick="{{day.early.open}}"><span class="ph fth"><span class="fr"><img class="strip" src="{{day.early.ph.url}}" alt="" draggable="false" style="width: {{day.early.ph.width}}; left: {{day.early.ph.left}}"></span></span><span class="fcb"><span class="lbl">{{day.early.kick}}</span><span class="ldt">{{day.early.title}}</span></span><svg class="ich" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg></button><p class="cap">The rest arrive tomorrow at 9.</p></sc-if>
+<sc-if value="{{day.noEarly}}" hint-placeholder-val="{{ true }}"><p class="body">New finds tomorrow at 9.</p></sc-if>
+<button class="btn ac" onClick="{{day.main.go}}">{{day.main.label}}</button>
+<button class="link" aria-expanded="{{day.moreOn}}" onClick="{{day.onMore}}">{{day.moreLabel}}</button>
+<sc-if value="{{day.moreOn}}" hint-placeholder-val="{{ false }}">
 <div class="stats" style="margin-top: 0"><div><span class="lbl">Liked</span><span class="sv">{{day.liked}}</span></div><div><span class="lbl">First Look</span><span class="sv">{{day.looks}}</span></div><div><span class="lbl">Taste</span><span class="sv">{{day.gain}}</span></div></div>
 <div class="week" role="img" aria-label="{{day.weekLabel}}"><sc-for list="{{day.days}}" as="w" hint-placeholder-count="7"><span class="wd" aria-hidden="true"><i style="background: {{w.bg}}; border-color: {{w.bd}}"></i>{{w.l}}</span></sc-for></div>
 <p class="cap">{{day.runLine}}</p>
-<sc-if value="{{day.hasEarly}}" hint-placeholder-val="{{ false }}"><button class="erow" aria-label="{{day.early.label}}" onClick="{{day.early.open}}"><span class="ph fth"><span class="fr"><img class="strip" src="{{day.early.ph.url}}" alt="" draggable="false" style="width: {{day.early.ph.width}}; left: {{day.early.ph.left}}"></span></span><span class="fcb"><span class="lbl">{{day.early.kick}}</span><span class="ldt">{{day.early.title}}</span></span><svg class="ich" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg></button><p class="cap">The other seven land tomorrow at 9.</p></sc-if>
-<sc-if value="{{day.noEarly}}" hint-placeholder-val="{{ true }}"><p class="body">A new batch lands tomorrow at 9. A treat, not a wall.</p><p class="cap">{{day.earlyLine}}</p></sc-if>
-<button class="btn ac" onClick="{{onIssue}}">Read Issue 12</button>
-<sc-if value="{{day.hasFollow}}" hint-placeholder-val="{{ true }}"><button class="btn ink" onClick="{{onFollow}}">{{day.followLabel}}</button></sc-if>
-<sc-if value="{{day.noFollow}}" hint-placeholder-val="{{ false }}"><button class="btn ink" onClick="{{startPost}}">Post for Issue 13</button></sc-if>
-<sc-if value="{{hasPassed}}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{bringBack}}">Bring back what you passed</button></sc-if>
+<sc-if value="{{day.noEarly}}" hint-placeholder-val="{{ true }}"><p class="cap">{{day.earlyLine}}</p></sc-if>
+<div class="endo"><sc-for list="{{day.others}}" as="o" hint-placeholder-count="2"><button class="btn sm" onClick="{{o.go}}">{{o.label}}</button></sc-for></div>
+<sc-if value="{{hasPassed}}" hint-placeholder-val="{{ true }}"><button class="btn sm endb" onClick="{{bringBack}}">Bring back what you passed</button></sc-if>
+</sc-if>
 <button class="erow trow" aria-label="{{tqr.label}}" onClick="{{tqr.open}}"><span class="fcb"><span class="lbl">{{tqr.kick}}</span><span class="ldt">{{tqr.title}}</span></span><svg class="ich" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg></button>
 </div>
 </sc-if>
 <sc-if value="{{endFollow}}" hint-placeholder-val="{{ false }}">
 <div class="card end">
-<p class="meta">Following · caught up</p>
-<h2 class="h2">Nothing new from people you follow.</h2>
-<p class="body">Follow a closet from any piece's details. Its posts, and what it likes, land here.</p>
+<p class="meta">{{folMeta}}</p>
+<h2 class="h2">{{folHead}}</h2>
+<p class="body">{{folBody}}</p>
+<sc-if value="{{folNone}}" hint-placeholder-val="{{ false }}">
+<p class="lbl">{{folKick}}</p>
+<sc-for list="{{fol3}}" as="f" hint-placeholder-count="3"><div class="prow"><button class="poster" aria-label="{{f.label}}" onClick="{{f.open}}"><img class="pav" src="{{f.av}}" alt=""><span><span class="pn">@{{f.id}}</span><span class="cap">{{f.why}}</span></span></button><button class="btn sm" aria-label="{{f.followAria}}" onClick="{{f.onFollow}}">Follow</button></div></sc-for>
+</sc-if>
 <button class="btn ink" onClick="{{onFresh}}">Back to Fresh</button>
 </div>
 </sc-if>
@@ -648,13 +725,18 @@ span.mt,span.ms{display:block}
 </sc-if>
 <sc-if value="{{isLikes}}" hint-placeholder-val="{{ false }}">
 <div class="scroll">
-<div class="clh"><span class="lbl">{{cl.head}}</span><span class="lbl">{{cl.score}}</span></div>
+<div class="clh"><span class="lbl">{{cl.head}}</span></div>
+<sc-if value="{{cl.shut}}" hint-placeholder-val="{{ false }}"><button class="erow clf" aria-label="{{cl.firstLabel}}" onClick="{{cl.onFirst}}"><span class="clp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8"><path d="M12 5 V19 M5 12 H19"></path></svg></span><span class="fcb"><span class="ldt">Pick your first</span></span><svg class="ich" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg></button></sc-if>
+<sc-if value="{{cl.open}}" hint-placeholder-val="{{ true }}">
 <div class="cls">
 <sc-for list="{{cl.slots}}" as="c" hint-placeholder-count="8">
-<button class="clt" aria-label="{{c.label}}" onClick="{{c.onClick}}"><sc-if value="{{c.on}}" hint-placeholder-val="{{ true }}"><span class="ph"><span class="fr"><img class="strip" src="{{c.ph.url}}" alt="" draggable="false" style="width: {{c.ph.width}}; left: {{c.ph.left}}"><sc-if value="{{c.ph.av}}" hint-placeholder-val="{{ false }}"><img class="av" src="{{c.ph.avUrl}}" alt="" style="left: {{c.ph.avL}}; top: {{c.ph.avT}}; width: {{c.ph.avW}}; height: {{c.ph.avH}}"></sc-if></span></span></sc-if><sc-if value="{{c.off}}" hint-placeholder-val="{{ false }}"><span class="cle"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"></path></svg></span></sc-if></button>
+<button class="clt" aria-label="{{c.label}}" onClick="{{c.onClick}}"><sc-if value="{{c.on}}" hint-placeholder-val="{{ true }}"><span class="ph"><span class="fr"><img class="strip" src="{{c.ph.url}}" alt="" draggable="false" style="width: {{c.ph.width}}; left: {{c.ph.left}}"><sc-if value="{{c.ph.av}}" hint-placeholder-val="{{ false }}"><img class="av" src="{{c.ph.avUrl}}" alt="" style="left: {{c.ph.avL}}; top: {{c.ph.avT}}; width: {{c.ph.avW}}; height: {{c.ph.avH}}"></sc-if></span></span></sc-if><sc-if value="{{c.off}}" hint-placeholder-val="{{ false }}"><span class="cle"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"></path></svg><span class="ofk">{{c.kind}}</span></span></sc-if></button>
 </sc-for>
 </div>
+</sc-if>
 <p class="shs clx">{{cl.line}}</p>
+<sc-if value="{{cl.hasWon}}" hint-placeholder-val="{{ false }}"><p class="shs clw">{{cl.won}}</p></sc-if>
+<sc-if value="{{cl.canShare}}" hint-placeholder-val="{{ false }}"><button class="link clsh" onClick="{{cl.onShare}}">Share it</button></sc-if>
 <sc-if value="{{likesEmpty}}" hint-placeholder-val="{{ false }}"><p class="empty">Nothing liked yet. Drag a card right and it waits here.</p></sc-if>
 <sc-if value="{{hasLikes}}" hint-placeholder-val="{{ true }}">
 <p class="lbl">{{crHead}}</p>
@@ -704,63 +786,41 @@ span.mt,span.ms{display:block}
 </div>
 </sc-if>
 <sc-if value="{{isProfile}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{pfCloset}}" hint-placeholder-val="{{ true }}">
 <div class="scroll">
-<div class="prof">
-<img class="bigav" src="{{me.avUrl}}" alt="{{me.avAlt}}">
-<div>
-<p class="h2">@your.closet</p>
-<p class="rar">{{me.avName}} · {{me.rar}}</p>
-<p class="rar">{{me.founder}}</p>
-</div>
-</div>
-<sc-if value="{{me.hasSizes}}" hint-placeholder-val="{{ true }}"><div class="stats"><div><span class="lbl">Tops</span><span class="sv">S</span></div><div><span class="lbl">Bottoms</span><span class="sv">27</span></div><div><span class="lbl">Shoes</span><span class="sv">8</span></div></div></sc-if>
-<div class="sec">
-<div class="rowsb"><span class="lbl">Taste · {{me.rank}}</span><span class="mono">{{me.taste}}</span></div>
-<span class="meter"><i style="width: {{me.rankW}}"></i></span>
-<p class="cap mt14">{{me.rankNext}}</p>
-<div class="ldl">
-<sc-for list="{{me.ladder}}" as="r" hint-placeholder-count="4"><sc-if value="{{r.can}}" hint-placeholder-val="{{ false }}"><button class="ldr {{r.cls}}" aria-label="{{r.label}}" onClick="{{r.onClick}}"><span class="ldb"><span class="ldn"><span class="ldt">{{r.name}}</span><span class="lda">{{r.at}}</span></span><span class="cap">{{r.perk}} · {{r.what}}</span></span><span class="lds">{{r.state}}</span><svg class="ich" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg></button></sc-if><sc-if value="{{r.cant}}" hint-placeholder-val="{{ true }}"><div class="ldr {{r.cls}}" role="group" aria-label="{{r.label}}"><span class="ldb"><span class="ldn"><span class="ldt">{{r.name}}</span><span class="lda">{{r.at}}</span></span><span class="cap">{{r.perk}} · {{r.what}}</span></span><span class="lds">{{r.state}}</span></div></sc-if></sc-for>
-</div>
-<p class="cap mt14">{{me.rule}}</p>
-</div>
-<div class="sec">
-<p class="lbl">Kept in wear</p>
-<div class="stats"><div><span class="lbl">Wears</span><span class="sv">{{me.kept.wears}}</span></div><div><span class="lbl">Passed on</span><span class="sv">{{me.kept.passed}}</span></div><div><span class="lbl">Taken in</span><span class="sv">{{me.kept.taken}}</span></div></div>
-<p class="cap mt14">{{me.keptLine}}</p>
-<p class="cap kcause">{{me.cause}}</p>
-</div>
-<div class="sec">
-<p class="lbl">Badges</p>
-<div class="badges"><sc-for list="{{me.badges}}" as="g" hint-placeholder-count="3"><span class="bdg"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="{{g.icon}}"></path></svg>{{g.label}}</span></sc-for></div>
-<sc-if value="{{me.noBadges}}" hint-placeholder-val="{{ false }}"><p class="cap mt14">None yet. A First Look answer earns the first one.</p></sc-if>
-</div>
-<div class="sec">
-<p class="lbl">Avatars · {{me.avCount}} found</p>
-<div class="avgrid"><sc-for list="{{me.avatars}}" as="a" hint-placeholder-count="6"><button class="avc" aria-pressed="{{a.wearing}}" aria-label="{{a.label}}" onClick="{{a.onClick}}"><img src="{{a.url}}" alt=""><span class="avn">{{a.name}}</span><span class="avr">{{a.rar}}</span><span class="avl">{{a.line}}</span></button></sc-for></div>
-<p class="cap mt14">{{me.avMore}}</p>
-</div>
-<div class="sec">
-<div class="rowsb"><span class="lbl">Your filter</span><span class="lbl">{{dfNames}}</span></div>
-<div class="flt" role="group" aria-label="Your filter"><sc-for list="{{dfilters}}" as="f" hint-placeholder-count="3"><button class="fb" aria-pressed="{{f.pressed}}" aria-label="{{f.label}}" onClick="{{f.onClick}}"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0.6" stroke-linejoin="round" aria-hidden="true"><path d="{{f.icon}}"></path></svg></button></sc-for></div>
-<p class="cap mt14">Fresh starts here and your Issue is made from it. The icons on Fresh are a quick look.</p>
-</div>
-<div class="sec">
-<div class="clh"><span class="lbl">{{cl.head}}</span><span class="lbl">{{cl.score}}</span></div>
-<div class="cls">
-<sc-for list="{{cl.slots}}" as="c" hint-placeholder-count="8">
-<button class="clt" aria-label="{{c.label}}" onClick="{{c.onClick}}"><sc-if value="{{c.on}}" hint-placeholder-val="{{ true }}"><span class="ph"><span class="fr"><img class="strip" src="{{c.ph.url}}" alt="" draggable="false" style="width: {{c.ph.width}}; left: {{c.ph.left}}"><sc-if value="{{c.ph.av}}" hint-placeholder-val="{{ false }}"><img class="av" src="{{c.ph.avUrl}}" alt="" style="left: {{c.ph.avL}}; top: {{c.ph.avT}}; width: {{c.ph.avW}}; height: {{c.ph.avH}}"></sc-if></span></span></sc-if><sc-if value="{{c.off}}" hint-placeholder-val="{{ false }}"><span class="cle"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"></path></svg></span></sc-if></button>
-</sc-for>
-</div>
-<p class="shs">{{cl.line}}</p>
-</div>
+<button class="prof pfb" aria-label="{{me.openLabel}}" onClick="{{onPfProgress}}"><img class="bigav" src="{{me.avUrl}}" alt=""><span class="pft"><span class="h2">@your.closet</span><span class="rar">{{me.avName}} · {{me.rar}}</span><span class="rar">{{me.tasteLine}}</span></span><svg class="ich" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg></button>
+<sc-if value="{{eye.on}}" hint-placeholder-val="{{ true }}"><div class="sec eye"><p class="lbl">Your eye</p><p class="eyw">{{eye.words}}</p><p class="shs">{{eye.line}}</p></div></sc-if>
 <div class="sec">
 <p class="lbl">{{me.closetLabel}}</p>
-<sc-if value="{{me.closetEmpty}}" hint-placeholder-val="{{ false }}"><p class="empty">Nothing posted yet. Your first post finds you an avatar.</p><button class="btn ac" onClick="{{startPost}}">Post your first piece</button></sc-if>
+<sc-if value="{{me.closetEmpty}}" hint-placeholder-val="{{ false }}"><p class="empty">{{me.emptyLine}}</p><button class="btn ac" onClick="{{me.onFirst}}">Add a piece I have on</button></sc-if>
 <div class="grid mt14">
 <sc-for list="{{me.closet}}" as="t" hint-placeholder-count="2">
 <button class="tile" aria-label="{{t.label}}" onClick="{{t.open}}"><span class="ph"><span class="fr"><img class="strip" src="{{t.ph.url}}" alt="" draggable="false" style="width: {{t.ph.width}}; left: {{t.ph.left}}"><sc-if value="{{t.ph.av}}" hint-placeholder-val="{{ true }}"><img class="av" src="{{t.ph.avUrl}}" alt="" style="left: {{t.ph.avL}}; top: {{t.ph.avT}}; width: {{t.ph.avW}}; height: {{t.ph.avH}}"></sc-if></span><sc-if value="{{t.hasTag}}" hint-placeholder-val="{{ false }}"><span class="badge">{{t.tag}}</span></sc-if></span><span class="tt"><span class="tn">{{t.title}}</span><span class="tp">{{t.meta}}</span></span></button>
 </sc-for>
 </div>
+</div>
+<div class="sec">
+<div class="clh"><span class="lbl">{{wf.head}}</span><span class="lbl">{{wf.side}}</span></div>
+<div class="crow">
+<sc-if value="{{wf.todo}}" hint-placeholder-val="{{ true }}"><button class="ofd" aria-label="Today's fit: tag what you have on" onClick="{{wf.onLog}}"><span class="wfp"><span class="cle"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"></path></svg><span class="ofk">Today</span></span></span><span class="wfn"><span class="wft">What I have on</span><span class="lbl">Tag pieces</span></span></button></sc-if>
+<sc-for list="{{wf.cards}}" as="f" hint-placeholder-count="2">
+<button class="ofd" aria-label="{{f.label}}" onClick="{{f.open}}"><span class="wfp"><span class="ph"><span class="fr"><img class="strip" src="{{f.ph.url}}" alt="" draggable="false" style="width: {{f.ph.width}}; left: {{f.ph.left}}"><sc-if value="{{f.ph.av}}" hint-placeholder-val="{{ true }}"><img class="av" src="{{f.ph.avUrl}}" alt="" style="left: {{f.ph.avL}}; top: {{f.ph.avT}}; width: {{f.ph.avW}}; height: {{f.ph.avH}}"></sc-if></span></span></span><span class="wfn"><span class="wft">{{f.name}}</span><span class="lbl">{{f.sub}}</span></span></button>
+</sc-for>
+</div>
+<p class="shs mt14">{{wf.line}}</p>
+</div>
+<div class="sec">
+<div class="clh"><span class="lbl">{{cl.head}}</span></div>
+<sc-if value="{{cl.shut}}" hint-placeholder-val="{{ false }}"><button class="erow clf" aria-label="{{cl.firstLabel}}" onClick="{{cl.onFirst}}"><span class="clp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8"><path d="M12 5 V19 M5 12 H19"></path></svg></span><span class="fcb"><span class="ldt">Pick your first</span></span><svg class="ich" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg></button></sc-if>
+<sc-if value="{{cl.open}}" hint-placeholder-val="{{ true }}">
+<div class="cls">
+<sc-for list="{{cl.slots}}" as="c" hint-placeholder-count="8">
+<button class="clt" aria-label="{{c.label}}" onClick="{{c.onClick}}"><sc-if value="{{c.on}}" hint-placeholder-val="{{ true }}"><span class="ph"><span class="fr"><img class="strip" src="{{c.ph.url}}" alt="" draggable="false" style="width: {{c.ph.width}}; left: {{c.ph.left}}"><sc-if value="{{c.ph.av}}" hint-placeholder-val="{{ false }}"><img class="av" src="{{c.ph.avUrl}}" alt="" style="left: {{c.ph.avL}}; top: {{c.ph.avT}}; width: {{c.ph.avW}}; height: {{c.ph.avH}}"></sc-if></span></span></sc-if><sc-if value="{{c.off}}" hint-placeholder-val="{{ false }}"><span class="cle"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"></path></svg><span class="ofk">{{c.kind}}</span></span></sc-if></button>
+</sc-for>
+</div>
+</sc-if>
+<p class="shs">{{cl.line}}</p>
+<sc-if value="{{cl.hasWon}}" hint-placeholder-val="{{ false }}"><p class="shs clw">{{cl.won}}</p></sc-if>
 </div>
 <sc-if value="{{me.hasCrates}}" hint-placeholder-val="{{ false }}">
 <div class="sec">
@@ -772,11 +832,68 @@ span.mt,span.ms{display:block}
 </div>
 </div>
 </sc-if>
+<sc-if value="{{me.hasSizes}}" hint-placeholder-val="{{ true }}"><div class="sec">
+<p class="lbl">Your sizes</p>
+<div class="stats"><div><span class="lbl">Tops</span><span class="sv">S</span></div><div><span class="lbl">Bottoms</span><span class="sv">27</span></div><div><span class="lbl">Shoes</span><span class="sv">8</span></div></div>
+</div></sc-if>
+<div class="sec">
+<div class="rowsb"><span class="lbl">Your filter</span><span class="lbl">{{dfNames}}</span></div>
+<div class="flt" role="group" aria-label="Your filter"><sc-for list="{{dfilters}}" as="f" hint-placeholder-count="3"><button class="fb" aria-pressed="{{f.pressed}}" aria-label="{{f.label}}" onClick="{{f.onClick}}"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0.6" stroke-linejoin="round" aria-hidden="true"><path d="{{f.icon}}"></path></svg></button></sc-for></div>
+<p class="cap mt14">Fresh starts here and your Issue is made from it. The icons on Fresh are a quick look.</p>
+</div>
 <div class="sec">
 <p class="lbl">Mockup only</p>
 <button class="btn mt14" onClick="{{replay}}">Replay the first minute</button>
 </div>
 </div>
+</sc-if>
+<sc-if value="{{pfProgress}}" hint-placeholder-val="{{ false }}">
+<div class="scroll">
+<div class="rowsb pgh"><span class="pgr">{{me.rank}}</span><span class="pgt">{{me.taste}}</span></div>
+<span class="meter"><i style="width: {{me.rankW}}"></i></span>
+<p class="cap mt14">{{me.rankNext}}</p>
+<div class="ldl pgl">
+<sc-for list="{{me.rungs}}" as="r" hint-placeholder-count="4"><sc-if value="{{r.can}}" hint-placeholder-val="{{ false }}"><button class="ldr {{r.cls}}" aria-label="{{r.label}}" onClick="{{r.onClick}}"><span class="ldb"><sc-if value="{{r.hasTag}}" hint-placeholder-val="{{ true }}"><span class="lbl">{{r.tag}}</span></sc-if><span class="ldn"><span class="ldt">{{r.name}}</span><span class="lda">{{r.at}}</span></span><span class="cap">{{r.perk}} · {{r.what}}</span></span><span class="lds">{{r.state}}</span><svg class="ich" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg></button></sc-if><sc-if value="{{r.cant}}" hint-placeholder-val="{{ true }}"><div class="ldr {{r.cls}}" role="group" aria-label="{{r.label}}"><span class="ldb"><sc-if value="{{r.hasTag}}" hint-placeholder-val="{{ true }}"><span class="lbl">{{r.tag}}</span></sc-if><span class="ldn"><span class="ldt">{{r.name}}</span><span class="lda">{{r.at}}</span></span><span class="cap">{{r.perk}} · {{r.what}}</span></span><span class="lds">{{r.state}}</span></div></sc-if></sc-for>
+</div>
+<button class="link" aria-expanded="{{me.ladAll}}" onClick="{{me.onLadAll}}">{{me.ladLabel}}</button><sc-if value="{{me.canShare}}" hint-placeholder-val="{{ false }}"><button class="link l2" onClick="{{me.onShare}}">Share your rank</button></sc-if>
+<sc-if value="{{me.ladAll}}" hint-placeholder-val="{{ false }}"><p class="cap">{{me.rule}}</p></sc-if>
+<p class="cap mt14">{{me.founder}}</p>
+<sc-if value="{{me.hasRec}}" hint-placeholder-val="{{ true }}">
+<div class="sec">
+<p class="lbl">First Look · your record</p>
+<p class="recl">{{me.recLine}}</p>
+<div class="cmk" role="img" aria-label="{{me.recAlt}}"><sc-for list="{{me.recMarks}}" as="m" hint-placeholder-count="10"><i class="{{m.cls}}"></i></sc-for></div>
+<p class="cap mt14">{{me.recNote}}</p>
+<sc-if value="{{me.hasRecMore}}" hint-placeholder-val="{{ false }}"><p class="cap kcause">{{me.recMore}}</p></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{me.hasAvatars}}" hint-placeholder-val="{{ true }}">
+<div class="sec">
+<p class="lbl">Avatars · {{me.avCount}} found</p>
+<div class="avgrid"><sc-for list="{{me.avatars}}" as="a" hint-placeholder-count="6"><button class="avc" aria-pressed="{{a.wearing}}" aria-label="{{a.label}}" onClick="{{a.onClick}}"><img src="{{a.url}}" alt=""><span class="avn">{{a.name}}</span><span class="avr">{{a.rar}}</span><span class="avl">{{a.line}}</span></button></sc-for></div>
+<p class="cap mt14">{{me.avMore}}</p>
+</div>
+</sc-if>
+<sc-if value="{{me.hasBadges}}" hint-placeholder-val="{{ true }}">
+<div class="sec">
+<p class="lbl">Badges</p>
+<div class="badges"><sc-for list="{{me.badges}}" as="g" hint-placeholder-count="3"><span class="bdg"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="{{g.icon}}"></path></svg>{{g.label}}</span></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{me.hasKept}}" hint-placeholder-val="{{ true }}">
+<div class="sec">
+<p class="lbl">Kept in wear</p>
+<div class="stats"><div><span class="lbl">Wears</span><span class="sv">{{me.kept.wears}}</span></div><div><span class="lbl">Passed on</span><span class="sv">{{me.kept.passed}}</span></div><div><span class="lbl">Taken in</span><span class="sv">{{me.kept.taken}}</span></div></div>
+<p class="cap mt14">{{me.keptLine}}</p>
+<p class="cap kcause">{{me.cause}}</p>
+</div>
+</sc-if>
+<div class="sec">
+<p class="lbl">Mockup only</p>
+<button class="btn mt14" onClick="{{replay}}">Replay the first minute</button>
+</div>
+</div>
+</sc-if>
 </sc-if>
 <sc-if value="{{tourMap}}" hint-placeholder-val="{{ false }}">
 <section class="tmap" aria-label="Where things are">
@@ -791,7 +908,7 @@ span.mt,span.ms{display:block}
 </section>
 </sc-if>
 </main>
-<sc-if value="{{popOn}}" hint-placeholder-val="{{ false }}"><p class="pop {{popCls}}" aria-hidden="true">{{pop}}</p></sc-if>
+<sc-if value="{{popFly}}" hint-placeholder-val="{{ false }}"><p class="pop fly" aria-hidden="true">{{pop}}</p></sc-if>
 <nav class="tabs" aria-label="Main">
 <button class="tab" aria-current="{{curHome}}" onClick="{{goHome}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H4 Z"></path></svg><span>Home</span></button>
 <button class="tab" aria-current="{{curLikes}}" onClick="{{goLikes}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20 C12 20 4 15 4 9.5 A4 4 0 0 1 12 7.5 A4 4 0 0 1 20 9.5 C20 15 12 20 12 20 Z"></path></svg><span>Likes</span></button>
@@ -815,12 +932,7 @@ span.mt,span.ms{display:block}
 <span class="who">{{det.sizeLine}}</span>
 <sc-if value="{{det.other}}" hint-placeholder-val="{{ true }}"><button class="link" onClick="{{det.notMySize}}">{{det.sizeNo}}</button><sc-if value="{{det.canCr}}" hint-placeholder-val="{{ false }}"><button class="link l2" onClick="{{det.onCr}}">{{det.crLabel}}</button></sc-if></sc-if>
 <sc-if value="{{det.canCl}}" hint-placeholder-val="{{ true }}"><button class="clb" aria-pressed="{{det.clOn}}" aria-label="{{det.clAria}}" onClick="{{det.onCl}}"><span class="clw"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 6.4 A2.4 2.4 0 1 1 12 8.8 V10.6 L20.6 16.4 A1 1 0 0 1 20 18.2 H4 A1 1 0 0 1 3.4 16.4 L12 10.6"></path></svg><span>{{det.clLabel}}</span></span><span class="mono">{{det.clMeta}}</span></button></sc-if>
-<sc-if value="{{det.hasWhy}}" hint-placeholder-val="{{ true }}"><p class="quote">{{det.quote}}</p></sc-if>
-<div class="facts"><sc-for list="{{det.facts}}" as="f" hint-placeholder-count="2"><div class="fact"><span class="fk">{{f.k}}</span><span class="fv">{{f.v}}</span></div></sc-for></div>
-<div class="pass"><p class="lbl">{{det.passKick}}</p><div class="facts"><sc-for list="{{det.stops}}" as="p" hint-placeholder-count="3"><div class="fact"><span class="fk">{{p.k}}</span><span class="fv">{{p.v}}</span></div></sc-for></div><p class="cap">{{det.passLine}}</p></div>
-<p class="lbl lab">The piece</p>
-<div class="angles"><sc-for list="{{det.angles}}" as="p" hint-placeholder-count="3"><figure><button class="zb" aria-label="{{p.zoomLabel}}" onClick="{{p.zoom}}"><span class="ph"><span class="fr"><img class="strip" src="{{p.url}}" alt="{{p.alt}}" draggable="false" style="width: {{p.width}}; left: {{p.left}}"></span></span></button><figcaption class="cap">{{p.cap}}</figcaption></figure></sc-for></div>
-<p class="spec">{{det.spec}}</p>
+<sc-if value="{{det.clNew}}" hint-placeholder-val="{{ false }}"><p class="cap clh1">{{det.clHint}}</p></sc-if>
 <div class="flbox">
 <p class="lbl">{{det.flHead}}</p>
 <p class="flq">{{det.flQ}}</p>
@@ -832,6 +944,22 @@ span.mt,span.ms{display:block}
 <sc-if value="{{det.hasResult}}" hint-placeholder-val="{{ false }}"><p class="res">{{det.result}}</p></sc-if>
 <sc-if value="{{det.own}}" hint-placeholder-val="{{ false }}"><sc-for list="{{det.rows}}" as="r" hint-placeholder-count="3"><div class="vrow"><span class="vl">{{r.label}}</span><span class="meter"><i style="width: {{r.w}}"></i></span><span class="mono vn">{{r.n}}</span></div></sc-for><p class="cap mt14">{{det.ownNote}}</p></sc-if>
 </div>
+<sc-if value="{{det.hasWhy}}" hint-placeholder-val="{{ true }}"><p class="quote">{{det.quote}}</p></sc-if>
+<div class="facts"><sc-for list="{{det.facts}}" as="f" hint-placeholder-count="2"><div class="fact"><span class="fk">{{f.k}}</span><span class="fv">{{f.v}}</span></div></sc-for></div>
+<div class="pass"><p class="lbl">{{det.passKick}}</p><div class="facts"><sc-for list="{{det.stops}}" as="p" hint-placeholder-count="3"><div class="fact"><span class="fk">{{p.k}}</span><span class="fv">{{p.v}}</span></div></sc-for></div><p class="cap">{{det.passLine}}</p></div>
+<p class="lbl lab">The piece</p>
+<div class="angles"><sc-for list="{{det.angles}}" as="p" hint-placeholder-count="3"><figure><button class="zb" aria-label="{{p.zoomLabel}}" onClick="{{p.zoom}}"><span class="ph"><span class="fr"><img class="strip" src="{{p.url}}" alt="{{p.alt}}" draggable="false" style="width: {{p.width}}; left: {{p.left}}"></span></span></button><figcaption class="cap">{{p.cap}}</figcaption></figure></sc-for></div>
+<p class="spec">{{det.spec}}</p>
+<sc-if value="{{det.hasFits}}" hint-placeholder-val="{{ true }}">
+<p class="lbl lab">Outfits with this piece</p>
+<div class="crow">
+<sc-for list="{{det.fits}}" as="f" hint-placeholder-count="2">
+<button class="ofd" aria-label="{{f.label}}" onClick="{{f.open}}"><span class="ofg"><span class="ofc"><sc-if value="{{f.a.on}}" hint-placeholder-val="{{ true }}"><span class="ph"><span class="fr"><img class="strip" src="{{f.a.url}}" alt="" draggable="false" style="width: {{f.a.width}}; left: {{f.a.left}}"></span></span></sc-if></span><span class="ofc"><sc-if value="{{f.b.on}}" hint-placeholder-val="{{ true }}"><span class="ph"><span class="fr"><img class="strip" src="{{f.b.url}}" alt="" draggable="false" style="width: {{f.b.width}}; left: {{f.b.left}}"></span></span></sc-if></span><span class="ofc"><sc-if value="{{f.c.on}}" hint-placeholder-val="{{ true }}"><span class="ph"><span class="fr"><img class="strip" src="{{f.c.url}}" alt="" draggable="false" style="width: {{f.c.width}}; left: {{f.c.left}}"></span></span></sc-if></span><span class="ofc"><sc-if value="{{f.d.on}}" hint-placeholder-val="{{ true }}"><span class="ph"><span class="fr"><img class="strip" src="{{f.d.url}}" alt="" draggable="false" style="width: {{f.d.width}}; left: {{f.d.left}}"></span></span></sc-if></span></span><span class="ofn"><img src="{{f.avUrl}}" alt=""><span>{{f.name}}</span></span></button>
+</sc-for>
+<sc-if value="{{det.hasMoreFits}}" hint-placeholder-val="{{ false }}"><button class="ofd" aria-label="{{det.moreAria}}" onClick="{{det.onMoreFits}}"><span class="wfp"><span class="cle"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"></path></svg><span class="ofk">Outfits</span></span></span><span class="ofn"><span>{{det.moreLabel}}</span></span></button></sc-if>
+</div>
+<p class="cap ofm">{{det.fitsMock}}</p>
+</sc-if>
 <sc-if value="{{det.askOn}}" hint-placeholder-val="{{ false }}"><div class="flbox">
 <p class="lbl">{{det.ask.kick}}</p>
 <p class="flq">{{det.ask.head}}</p>
@@ -872,6 +1000,17 @@ span.mt,span.ms{display:block}
 <button class="crt" aria-label="{{c.label}}" onClick="{{c.open}}"><span class="ph"><sc-if value="{{c.hasCover}}" hint-placeholder-val="{{ true }}"><span class="fr"><img class="strip" src="{{c.ph.url}}" alt="" draggable="false" style="width: {{c.ph.width}}; left: {{c.ph.left}}"><sc-if value="{{c.ph.av}}" hint-placeholder-val="{{ false }}"><img class="av" src="{{c.ph.avUrl}}" alt="" style="left: {{c.ph.avL}}; top: {{c.ph.avT}}; width: {{c.ph.avW}}; height: {{c.ph.avH}}"></sc-if></span></sc-if></span><span class="tx"><span class="tn">{{c.name}}</span><span class="tp">{{c.meta}}</span></span></button>
 </sc-for>
 </div>
+</div>
+</sc-if>
+<sc-if value="{{usr.hasFits}}" hint-placeholder-val="{{ false }}">
+<div class="sec">
+<p class="lbl">Fits they wore</p>
+<div class="crow">
+<sc-for list="{{usr.fits}}" as="f" hint-placeholder-count="1">
+<button class="ofd" aria-label="{{f.label}}" onClick="{{f.open}}"><span class="wfp"><span class="ph"><span class="fr"><img class="strip" src="{{f.ph.url}}" alt="" draggable="false" style="width: {{f.ph.width}}; left: {{f.ph.left}}"><sc-if value="{{f.ph.av}}" hint-placeholder-val="{{ true }}"><img class="av" src="{{f.ph.avUrl}}" alt="" style="left: {{f.ph.avL}}; top: {{f.ph.avT}}; width: {{f.ph.avW}}; height: {{f.ph.avH}}"></sc-if></span></span></span><span class="wfn"><span class="wft">{{f.name}}</span><span class="lbl">{{f.sub}}</span></span></button>
+</sc-for>
+</div>
+<p class="cap ofm">{{usr.fitsMock}}</p>
 </div>
 </sc-if>
 <div class="sec">
@@ -987,6 +1126,7 @@ span.mt,span.ms{display:block}
 <p class="cap" style="margin-top: 6px">{{pf.tasteText}}</p>
 <sc-if value="{{pf.entered}}" hint-placeholder-val="{{ false }}"><p class="theme">{{pf.enteredText}}</p></sc-if>
 <sc-if value="{{pf.isDig}}" hint-placeholder-val="{{ false }}"><p class="theme">{{pf.digText}}</p></sc-if>
+<sc-if value="{{pf.isFit}}" hint-placeholder-val="{{ false }}"><p class="theme">{{pf.fitText}}</p></sc-if>
 </div>
 <div class="foot" style="grid-template-columns: 1fr 1fr"><button class="btn" onClick="{{pf.onAnother}}">Post another</button><button class="btn ink" onClick="{{backFeed}}">Back to the feed</button></div>
 </sc-if>
@@ -1035,12 +1175,18 @@ span.mt,span.ms{display:block}
 <p class="lbl">Your first like</p>
 <div class="corow"><img class="bigav" src="{{fl.avUrl}}" alt=""><div><p class="sh3">{{fl.title}}</p><p class="shs">{{fl.sub}}</p></div></div>
 <div class="shelf" role="img" aria-label="{{fl.shelfLabel}}"><sc-for list="{{fl.shelf}}" as="a" hint-placeholder-count="6"><span class="sa {{a.cls}}"><img src="{{a.url}}" alt=""></span></sc-for></div>
-<div class="facts">
-<div class="fact"><span class="fk">Liked</span><span class="fv">{{fl.liked}}</span></div>
-<div class="fact"><span class="fk">Taste</span><span class="fv">{{fl.taste}}</span></div>
-<div class="fact"><span class="fk">Early</span><span class="fv">{{fl.early}}</span></div>
-</div>
-<div class="foot2"><button class="btn" onClick="{{fl.onWear}}">{{fl.wearLabel}}</button><button class="btn ac" onClick="{{fl.onKeep}}">Keep digging</button></div>
+<button class="btn ac" onClick="{{fl.onKeep}}">Keep digging</button>
+</section>
+</sc-if>
+<sc-if value="{{wfOn}}" hint-placeholder-val="{{ false }}">
+<button class="scrim" aria-label="Close" tabindex="-1" onClick="{{wfs.close}}"></button>
+<section class="sheet" aria-label="A fit">
+<p class="lbl">{{wfs.kick}}</p>
+<p class="sh3">{{wfs.title}}</p>
+<p class="shs">{{wfs.note}}</p>
+<sc-if value="{{wfs.hasRows}}" hint-placeholder-val="{{ true }}"><p class="lbl mt14">{{wfs.rowsLabel}}</p><div class="crl"><sc-for list="{{wfs.rows}}" as="r" hint-placeholder-count="2"><button class="dgr" aria-pressed="{{r.on}}" aria-label="{{r.label}}" onClick="{{r.onClick}}"><span class="ph fth"><span class="fr"><img class="strip" src="{{r.ph.url}}" alt="" draggable="false" style="width: {{r.ph.width}}; left: {{r.ph.left}}"><sc-if value="{{r.ph.av}}" hint-placeholder-val="{{ true }}"><img class="av" src="{{r.ph.avUrl}}" alt="" style="left: {{r.ph.avL}}; top: {{r.ph.avT}}; width: {{r.ph.avW}}; height: {{r.ph.avH}}"></sc-if></span></span><span class="fcb"><span class="ldt">{{r.title}}</span><span class="lbl">{{r.meta}}</span></span></button></sc-for></div></sc-if>
+<sc-if value="{{wfs.canAdd}}" hint-placeholder-val="{{ true }}"><button class="btn ac mt14" onClick="{{wfs.onAdd}}">Add a piece I have on</button></sc-if>
+<button class="btn mt14" onClick="{{wfs.close}}">Done</button>
 </section>
 </sc-if>
 <sc-if value="{{dgOn}}" hint-placeholder-val="{{ false }}">
@@ -1127,6 +1273,21 @@ span.mt,span.ms{display:block}
 <button class="btn ac mt14" onClick="{{cq.close}}">{{cq.done}}</button>
 </section>
 </sc-if>
+<sc-if value="{{obOn}}" hint-placeholder-val="{{ false }}">
+<button class="scrim" aria-label="Close" tabindex="-1" onClick="{{ob.close}}"></button>
+<section class="sheet" aria-label="{{ob.aria}}">
+<p class="lbl">{{ob.label}}</p>
+<p class="sh3">{{ob.title}}</p>
+<div class="cls">
+<sc-for list="{{ob.slots}}" as="c" hint-placeholder-count="8">
+<button class="clt" aria-label="{{c.label}}" aria-disabled="{{c.dis}}" onClick="{{c.onClick}}"><sc-if value="{{c.on}}" hint-placeholder-val="{{ true }}"><span class="ph"><span class="fr"><img class="strip" src="{{c.ph.url}}" alt="" draggable="false" style="width: {{c.ph.width}}; left: {{c.ph.left}}"></span></span></sc-if><sc-if value="{{c.off}}" hint-placeholder-val="{{ false }}"><span class="cle"><span class="ofk">{{c.kind}}</span></span></sc-if></button>
+</sc-for>
+</div>
+<p class="shs clx">{{ob.note}}</p>
+<sc-if value="{{ob.hasCloset}}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{ob.onCloset}}">{{ob.closetLabel}}</button></sc-if>
+<button class="btn ac mt14" onClick="{{ob.close}}">Done</button>
+</section>
+</sc-if>
 <sc-if value="{{welOn}}" hint-placeholder-val="{{ false }}">
 <section class="ov wel" aria-label="Welcome to Dig">
 <sc-if value="{{wel.isCover}}" hint-placeholder-val="{{ true }}">
@@ -1135,7 +1296,7 @@ span.mt,span.ms{display:block}
 <h1 class="welw">dig<span class="acc">.</span></h1>
 <div class="welp"><sc-for list="{{wel.strip}}" as="p" hint-placeholder-count="3"><span class="ph"><span class="fr"><img class="strip" src="{{p.url}}" alt="{{p.alt}}" draggable="false" style="width: {{p.width}}; left: {{p.left}}"><sc-if value="{{p.av}}" hint-placeholder-val="{{ true }}"><img class="av" src="{{p.avUrl}}" alt="" style="left: {{p.avL}}; top: {{p.avT}}; width: {{p.avW}}; height: {{p.avH}}"></sc-if></span></span></sc-for></div>
 <h2 class="h2">One-of-a-kind looks, from real closets.</h2>
-<p class="body">Eight land every day. Like the ones you love. The week's best make the Issue.</p>
+<p class="body">New pieces every morning at 9. Like what you love. The most-liked go in the Issue, the weekly magazine.</p>
 <p class="welca">{{wel.cause}}</p>
 <p class="cap">{{wel.causeSub}} {{wel.kept}}</p>
 </div>
@@ -1164,14 +1325,21 @@ span.mt,span.ms{display:block}
 </sc-if>
 </section>
 </sc-if>
+<sc-if value="{{scd.on}}" hint-placeholder-val="{{ false }}">
+<div class="scd" role="dialog" aria-modal="true" aria-label="{{scd.label}}" onKeyDown="{{scd.onKey}}">
+<div class="scp"><sc-if value="{{scd.hasPic}}" hint-placeholder-val="{{ true }}"><img class="sci" src="{{scd.url}}" alt="{{scd.alt}}" draggable="false"></sc-if><sc-if value="{{scd.making}}" hint-placeholder-val="{{ false }}"><p class="cap">Making the picture.</p></sc-if><sc-if value="{{scd.isText}}" hint-placeholder-val="{{ false }}"><div class="sct"><p class="lbl">{{scd.tag}}</p><p class="h2">{{scd.head}}</p><p class="shs">{{scd.line}}</p><p class="cap mt14">{{scd.by}} · {{scd.foot}}</p></div></sc-if></div>
+<div class="scb"><sc-if value="{{scd.canSend}}" hint-placeholder-val="{{ true }}"><button class="btn ac" onClick="{{scd.onSend}}">{{scd.sendLabel}}</button></sc-if><sc-if value="{{scd.hasNote}}" hint-placeholder-val="{{ false }}"><p class="cap scn">{{scd.note}}</p></sc-if><button class="zx" aria-label="Close" onClick="{{scd.close}}"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg></button></div>
+</div>
+</sc-if>
 <sc-if value="{{zoomOn}}" hint-placeholder-val="{{ false }}">
 <div class="zm" role="dialog" aria-modal="true" aria-label="{{zm.label}}" onKeyDown="{{zm.onKey}}" onTouchStart="{{zm.down}}" onTouchEnd="{{zm.up}}" onTouchCancel="{{zm.cancel}}">
 <div class="zpic" onClick="{{zm.close}}"><span class="ph"><span class="fr"><img class="strip" src="{{zm.ph.url}}" alt="{{zm.ph.alt}}" draggable="false" style="width: {{zm.ph.width}}; left: {{zm.ph.left}}"></span></span></div>
 <div class="zrow"><sc-if value="{{zm.hasPrev}}" hint-placeholder-val="{{ false }}"><button class="zn pv" aria-label="Previous picture" onClick="{{zm.prev}}"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></button></sc-if><button class="zx" aria-label="Close" onClick="{{zm.shut}}"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg></button><sc-if value="{{zm.hasNext}}" hint-placeholder-val="{{ false }}"><button class="zn nx" aria-label="Next picture" onClick="{{zm.next}}"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg></button></sc-if></div>
 </div>
 </sc-if>
-<div class="toastz" aria-live="polite">
+<div class="toastz {{toastCls}}" aria-live="polite">
 <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div class="toast"><sc-if value="{{toast.hasAv}}" hint-placeholder-val="{{ false }}"><img class="tav" src="{{toast.av}}" alt=""></sc-if><div><p class="t1">{{toast.text}}</p><p class="t2">{{toast.sub}}</p></div></div></sc-if>
+<sc-if value="{{popTop}}" hint-placeholder-val="{{ false }}"><p class="pop" aria-hidden="true">{{pop}}</p></sc-if>
 </div>
 </div>
 </template>
@@ -1190,11 +1358,14 @@ const AVS = [
 // What each rank opens: [name, Taste, the perk, its line]. Taste is earned from what you add, never from the likes
 // you give (his "A", 12-17): a post (PAY.post, once a day), a First Look answer, the daily dig, Called it, and one
 // Taste for every like other people give your pieces and your comments. Never from spending, never taken back. TOMORROW is the piece a Scout sees the night before it lands in Fresh.
-const RANKS = [['Digger',0,'The basics','Fresh, Likes and First Look.'],['Scout',300,'Early Fresh',"One of tomorrow's eight, tonight."],['Curator',750,'Early Fresh ×3',"Three of tomorrow's eight, tonight."],['Tastemaker',1500,'Early Fresh ×8',"All of tomorrow's eight, tonight."]];
+const RANKS = [['Digger',0,'The basics','Fresh, Likes and First Look.'],['Scout',300,'Early Fresh',"One of tomorrow's pieces, tonight."],['Curator',750,'Early Fresh ×3',"Three of tomorrow's pieces, tonight."],['Tastemaker',1500,'All of Early Fresh',"Every one of tomorrow's pieces, tonight."]];
 const PAY = {post:10, answer:5, call:25, got:1};
 // Good eye (his "do A", 12-17): a First Look answer that sits with the middle of the group earns EYE.pay on top of the
 // flat answer pay. Never for the dollars, and no number of the group is shown. Under EYE.min answers nothing is judged.
 const EYE = {min:10, pay:3};
+// The record of your First Look answers (12-18): the last REC.n judged answers show, REC.keep are kept (the ten
+// before, to say "up from"), and it comes into Progress with the REC.min-th one. Yours alone, never a price.
+const REC = {n:10, keep:20, min:3};
 // One early piece per lane: the one shown is the first lane that is on (girl, guy, home).
 const TOMORROW = {w:'rattan', m:'bowling', h:'macrame'};
 const FACE = {halter:[38.58,23.31,22,16.5,1],jacket:[40.25,14.93,20.13,15.10,1],jeans:[51.18,28.68,10.08],shift:[50.37,19.67,11.84],mules:[49.94,27.95,10.08],beaded:[50.49,45.95,10.47],cuff:[49.09,17.29,20.38],guayabera:[50.93,26.97,13.98],slip:[51.04,26.78,10.93],skirt:[50.45,21.24,11.03],cardigan:[50.07,32.41,15.11],flares:[50.76,21.05,11.96],camp:[50.27,19.56,16.14],sailor:[50.39,14.27,12.77],dots:[50.86,29.38,11.13],maryjane:[50.98,22.12,10.59],rattan:[50.89,28.63,12.35],shell:[50.10,22.15,16.62],souvenir:[49.30,22.42,18.14],chore:[50.09,21.41,13.89],painter:[49.78,19.78,11.30],fatigues:[50.45,12.56,12.82],boots:[49.5,13.0,13.5],satchel:[49.51,19.26,11.75],bolo:[49.80,23.16,27.23],fisherman:[49.81,17.61,12.97],bowling:[50.03,22.89,10.48]};
@@ -1339,7 +1510,7 @@ const THREADS0 = () => ({
 const FRESH_BY = {w:['halter','jacket','jeans','mules','beaded','cuff','slip','skirt'],
   m:['souvenir','chore','painter','fatigues','boots','satchel','bolo','fisherman'],
   h:['lamp','quilt','vase','stool','rug','tumblers','mirror','cafetera']};
-const LANE_IDS = ['w','m','h'];
+const LANE_IDS = ['w','m','h']; const NEW_N = 5;
 const LN_OK = o => !!o && LANE_IDS.some(l => !!o[l]);
 const LN = o => { const u = {}; LANE_IDS.forEach(l => { u[l] = !LN_OK(o) || o[l] ? 1 : 0; }); return u; };
 const AND = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -1362,7 +1533,7 @@ const ISSUE = {no:12, title:'Hand-me-downs', by:{
     {k:'stool', kick:'Hand-me-downs'}, {k:'lamp', kick:'Never seen it · 5 said so'}]},
   mine:{k:'cardigan', kick:'Most liked · 23 likes', mine:true}};
 const NEXT = {no:13, title:'Made by hand', by:'Saturday'};
-const EARLY = ['shift','guayabera']; // liked before most people, then picked for the Issue: Called it
+const EARLY = ['shift','guayabera']; // in your eight (and liked) before the Issue picked them: Called it
 // The forecast: the Issue's read of the week's likes, counted together and never one person's. A share is the part of
 // the week's likes that went to pieces of that kind; `was` is last week's. Invented numbers in the mockup.
 const FORECAST = {rows:[
@@ -1370,6 +1541,15 @@ const FORECAST = {rows:[
   {name:'Family closets', line:'Handed down a generation.', pct:27, was:19, by:{w:'shift', m:'fisherman', h:'cafetera'}, ks:['shift','jacket','guayabera','beaded']},
   {name:'Worn-in denim', line:'Faded, patched and painted.', pct:18, was:15, by:{w:'skirt', m:'chore'}, ks:['jacket','jeans','skirt']}],
   cool:{name:'Big logos', pct:6, was:14}};
+// Your eye: what your likes have in common, in the forecast's own words. A piece's words are the trends it is in
+// (FORECAST) and the plain words below, each true to its title and spec. A word shows when two of your likes share
+// it; three at most. It is a record of you and never a score: no count, no rank, and only you see it.
+const EYE_WORDS = {halter:['70s','crochet'], jacket:['faded','sherpa'], jeans:['painted'], shift:['60s','mod'], mules:['leather','woven'],
+  beaded:['50s','beads'], cuff:['brass'], guayabera:['linen','embroidered'], slip:['silk','dyed'], skirt:['patchwork'], rattan:['60s','woven'],
+  souvenir:['embroidered','satin'], chore:['faded'], painter:['painted'], fatigues:['patched'], boots:['leather','western'], satchel:['leather'],
+  bolo:['leather','turquoise'], fisherman:['wool','knit'], lamp:['70s','ceramic'], quilt:['patchwork','cotton'], vase:['stoneware'], stool:['wood'],
+  rug:['wool','woven'], tumblers:['glass','amber'], mirror:['brass'], cafetera:['aluminum'], bowling:['50s','rayon'], macrame:['cotton','knotted']};
+const EYE_MAX = 3;
 // Crates other closets chose to share: sets of pieces they liked.
 const UCR = {'rosie.finds':[{id:'r1', name:'Made by hand', ks:['jeans','beaded','skirt','slip']}]};
 // Friends: two people who follow each other. An ask is one worn pic sent to the friends you pick, and only they
@@ -1412,20 +1592,59 @@ const digAt = n => n < 0 ? {title:DIG_PAST[Math.min(-n - 1, DIG_PAST.length - 1)
 const SAVE = {key:'dig.closet', v:1};
 // The walk-through after the avatar pick (his word, 12-17): four moves on the real screens, then a map. Never saved.
 const TOUR = {1:['MORE PICTURES', 'Tap the right side of the picture'], 2:['THE DETAILS', 'Swipe up to open the details'], 3:['BACK', 'Pull down to come back'], 4:['YOUR CALL', 'Swipe right to like, left to pass']};
-const TOUR_TOP = [['Fresh', 'Eight new pieces a day.'], ['Daily', 'One dig a day. Answer it with a piece of yours.'], ['Following', 'New pieces from people you follow.'], ['Issue', 'The week in pages.']];
+const TOUR_TOP = [['Fresh', 'New pieces every day.'], ['Daily', 'One dig a day. Answer it with a piece of yours.'], ['Following', 'New pieces from people you follow.'], ['Issue', 'The week in pages.']];
 const TOUR_BOT = [['Home', 'The feeds'], ['Likes', 'Your likes'], ['Post', 'Post a piece'], ['Inbox', 'Offers, asks'], ['Profile', 'Your closet']];
 const KEEP = ['liked','likeOrder','passed','bought','sold','crates','crSeq','votes','never','follows','taste','neverCount','voteCount','callCount','unlocked','myAv',
   'inbox','inboxSeen','threads','threadOrder','posts','comments','cliked','cmSim','postPaid','nextCode','issueSeen','stampShown','dig','digPaid','digSeen',
-  'run','best','rest','worn','no','fback','asks','thanked','nu','t0','welAv','firstDone','hint','dn','dlanes','closeted','firstIn','tq'];
+  'run','best','rest','worn','no','fback','asks','thanked','nu','t0','welAv','firstDone','hint','dn','dlanes','closeted','firstIn','tq','fits','morn','eyeSeen','bdgSeen','flLog','flSeen'];
 // The tester card (test build only): three questions at the end of the day's eight. The answers leave as a text the tester sends
 // themselves (share sheet, else the clipboard, else selected by hand); the app holds no address and no name to send to.
 const TQ0 = q => { const o = q && typeof q === 'object' && !Array.isArray(q) ? q : {}; return {feel:String(o.feel || ''), post:String(o.post || ''), line:String(o.line || '').slice(0, 140), sent:!!o.sent, how:String(o.how || '')}; };
 const TQ_FEEL = ['Digging a rack', 'Scrolling a feed', 'A catalogue', 'Not sure yet'];
 const TQ_POST = ['Yes', 'Maybe', 'No'];
-// Gotta have it (the state key is still `closeted`): eight places for the pieces you would take home. Likes stay free and unlimited; a place is not. A ninth
-// means one goes. How many closets hold a piece is never shown on it. First in = people who picked a piece after
+// Gotta have it (the state key is still `closeted`): eight places for the pieces you would take home, laid out as one outfit. Likes stay free and unlimited; a place is not. A ninth
+// means one goes. How many closets hold a piece is never shown on it. `firstIn` = people who picked a piece after
 // you did, one number for the eight together (banked: a swap takes nothing back). It pays no Taste.
+// The payoff (his "A" of 12-18): once a week the Inbox says how many of your eight made the Issue (EARLY: the eight as
+// they stood when the Issue was picked; a later swap takes nothing back, a later pick earns nothing), and the board
+// says it in sentences under the places. Never a number on a piece.
 const CL_MAX = 8;
+// Gotta have it is ONE OUTFIT (his pick A, 12-17): the eight places are laid out by kind, with two open places for a second
+// piece of a kind, a home piece or anything else. The state stays the list `closeted` (newest first); where a piece sits is
+// worked out from it: oldest first, each piece takes its kind's place if it is empty, else an open place.
+const FIT = [['top','Top'],['layer','Layer'],['bottom','Bottom or dress'],['shoes','Shoes'],['bag','Bag'],['acc','Accessory'],['any','Anything'],['any','Anything']];
+const FIT_OF = {Tops:'top', Bottoms:'bottom', Dresses:'bottom', Shoes:'shoes', Bags:'bag', Accessories:'acc'};
+const LAYERS = {jacket:1, souvenir:1, chore:1, cardigan:1}; // worn over a top
+const FIT_MIN = 3, FIT_SHOW = 3, FIT_CAP = 9; // an outfit counts from three pieces; a piece shows three outfits, "See more" adds three (his "A", 12-17), nine at most, never how many
+const kindOf = k => LAYERS[k] ? 'layer' : FIT_OF[(P[k] || OWN[k] || {}).cat] || 'any';
+const fitPlace = ks => { const out = FIT.map(() => ''); ks.forEach(k => { const kd = kindOf(k); let i = FIT.findIndex((f, j) => f[0] === kd && !out[j]); if (i < 0) i = FIT.findIndex((f, j) => f[0] === 'any' && !out[j]); if (i >= 0) out[i] = k; }); return out; };
+const fitRoom = (at, k) => { const kd = kindOf(k); return FIT.some((f, j) => !at[j] && (f[0] === kd || f[0] === 'any')); };
+// Mockup: invented outfits, one per person, oldest piece first. Nobody's outfit holds their own piece or one of tomorrow's.
+const FITS = {
+  'mia.305':['halter','jacket','skirt','mules','beaded','cuff','lamp','cardigan'],
+  'rosie.finds':['guayabera','souvenir','jeans','boots','satchel','bolo','mirror'],
+  'cami.kicks':['shift','chore','boots','beaded','cuff','vase','flares'],
+  'nico.vtg':['fisherman','chore','fatigues','boots','tumblers'],
+  'tito.garage':['fisherman','souvenir','fatigues','satchel','bolo','cafetera'],
+  'sala.verde':['slip','jacket','mules','beaded','quilt','stool'],
+  'patio.sunday':['halter','cardigan','jeans','mules','cuff','lamp','mirror'],
+  'abuela.attic':['guayabera','jacket','skirt','mules','vase','rug'],
+  'abuelo.trunk':['chore','painter','boots','satchel','bolo','cafetera'],
+  'casa.hialeah':['shift','mules','beaded','cuff','tumblers','quilt']};
+// The fits you wore (his "A", 12-17: both): one a day, the pieces of your own closet you had on. A dig answer is the day's fit;
+// more pieces are tagged as you put them on, and a piece that is not in the closet yet is added then (his words: "saving
+// pieces as they put them on and when participating in challenges"). `dn` = the day, `dig` = it answered that day's dig.
+const WORE0 = () => [{dn:-2, ks:['flares','cardigan'], dig:true}, {dn:-3, ks:['cardigan'], dig:true}];
+// Mockup: invented fits of other people, their own pieces only, the lead piece first; `ago` = days back.
+const UFITS = {
+  'tito.garage':[{ago:1, ks:['chore','painter','boots']}],
+  'nico.vtg':[{ago:0, ks:['souvenir','bolo','satchel']}],
+  'cami.kicks':[{ago:2, ks:['skirt','mules']}],
+  'mia.305':[{ago:1, ks:['slip']}, {ago:4, ks:['jeans']}],
+  'rosie.finds':[{ago:0, ks:['halter','cuff']}],
+  'abuela.attic':[{ago:2, ks:['shift','beaded']}],
+  'abuelo.trunk':[{ago:1, ks:['fisherman','fatigues']}],
+  'casa.hialeah':[{ago:3, ks:['jacket']}]};
 const KEPT = KEEP.reduce((o, k) => { o[k] = 1; return o; }, {});
 const dayNo = d => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d || ''); return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5) : NaN; };
 const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
@@ -1438,9 +1657,9 @@ const DEMO = () => ({
   taste:285, neverCount:2, voteCount:8, callCount:2, unlocked:{sunny:1, kitty:1, blob:1}, myAv:'sunny',
   inbox:{}, inboxSeen:false, ibTab:'activity', threads:THREADS0(), threadOrder:['cardigan', 'guayabera'], toast:null, pop:'', posts:[], comments:{shift:[{by:'your.closet', fl:false, text:'That print with white boots. Done.', likes:6}]}, cliked:{}, cmSim:{shift:1}, postPaid:false, draft:'',
   post:null, nextCode:422, ip:0, ianim:'', issueSeen:false, stampShown:false, dig:'', digPaid:false, digSeen:false, dgSheet:false, run:6, best:12, rest:0, worn:{cardigan:14, flares:9}, no:41, fback:{'rosie.finds':1, 'mia.305':1, 'abuela.attic':1}, asks:{}, askSheet:null, askIn:{}, ansSheet:null, thanked:{},
-  nu:false, t0:285, wel:'', welAv:'sunny', first:null, firstDone:true, dn:0, closeted:['guayabera','shift'], firstIn:31, clSheet:null, tq:TQ0(), tqSheet:'', tour:0});
+  nu:false, t0:285, wel:'', welAv:'sunny', first:null, firstDone:true, eyeSeen:true, bdgSeen:true, flLog:[0,1,0,0,1,1,1,1], flSeen:true, dn:0, closeted:['guayabera','shift'], firstIn:31, clSheet:null, fitSheet:null, fitN:null, fits:WORE0(), wfSheet:null, tq:TQ0(), tqSheet:'', tour:0, pfTab:'closet', ladAll:false, runHow:false, endMore:false, morn:false});
 const NEWBIE = av => Object.assign(DEMO(), {liked:{}, likeOrder:[], closeted:[], firstIn:0, crates:[], crSeq:0, bought:{}, follows:{}, comments:{}, cmSim:{}, taste:0, t0:0, neverCount:0, voteCount:0, callCount:0,
-  unlocked:{[av]:1}, myAv:av, welAv:av, threads:{}, threadOrder:[], nu:true, firstDone:false, run:0, best:0, rest:0, worn:{}, no:318, fback:{}});
+  unlocked:{[av]:1}, myAv:av, welAv:av, threads:{}, threadOrder:[], nu:true, firstDone:false, eyeSeen:false, bdgSeen:false, flLog:[], flSeen:false, run:0, best:0, rest:0, worn:{}, fits:[], no:318, fback:{}});
 const two = n => (n < 10 ? '0' : '') + n;
 const money = n => '$' + (Math.round(n * 100) / 100).toFixed(2);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -1467,10 +1686,20 @@ class Component extends DCLogic {
     const sv = this.load();
     if (sv) {
       this.s = Object.assign(sv.s.nu ? NEWBIE(sv.s.welAv) : DEMO(), sv.s); this.day = sv.day;
+      if (!('bdgSeen' in sv.s)) this.s.bdgSeen = this.badgesOf().length > 0;
+      if (!('flLog' in sv.s)) this.s.flLog = this.s.flLog.concat(Object.keys(this.s.votes).map(k => [this.piece(k), this.s.votes[k]])
+        .filter(x => x[0] && this.eyeIn(x[0])).map(x => this.eyeHit(x[0], x[1]) ? 1 : 0)).slice(-REC.keep);
+      if (!('flSeen' in sv.s)) this.s.flSeen = this.s.flLog.length >= REC.min;
       // The default filter is what is kept; a save from before it takes the filter it was left with. Fresh opens with it.
       this.s.dlanes = LN(LN_OK(sv.s.dlanes) ? sv.s.dlanes : LN_OK(sv.s.lanes) ? sv.s.lanes : null); this.s.lanes = LN(this.s.dlanes);
       // A save from before the eight, or one edited since: only pieces still liked hold a place.
-      this.s.closeted = (Array.isArray(this.s.closeted) ? this.s.closeted : []).filter((k, i, l) => !!this.s.liked[k] && l.indexOf(k) === i).slice(0, CL_MAX); this.s.firstIn = +this.s.firstIn || 0;
+      // And only pieces that find a place in the outfit: its kind's place, or one of the two open ones.
+      { const l = (Array.isArray(this.s.closeted) ? this.s.closeted : []).filter((k, i, a) => !!this.s.liked[k] && a.indexOf(k) === i), at = fitPlace(l.slice().reverse());
+        this.s.closeted = l.filter(k => at.indexOf(k) >= 0); } this.s.firstIn = +this.s.firstIn || 0; this.s.fitSheet = null;
+      // The fits: only your own pieces, each day once, newest first; an answer saved before the fits is today's fit.
+      { const own = this.ownKs(); this.s.fits = (Array.isArray(this.s.fits) ? this.s.fits : []).filter(f => f && typeof f.dn === 'number' && Array.isArray(f.ks))
+          .map(f => ({dn:f.dn, ks:f.ks.filter((k, i, a) => own.indexOf(k) >= 0 && a.indexOf(k) === i), dig:!!f.dig})).filter((f, i, a) => f.ks.length > 0 && a.findIndex(x => x.dn === f.dn) === i).sort((x, y) => y.dn - x.dn);
+        if (this.s.dig && own.indexOf(this.s.dig) >= 0 && !(this.s.fits[0] && this.s.fits[0].dn === this.s.dn)) this.s.fits = [{dn:this.s.dn, ks:[this.s.dig], dig:true}].concat(this.s.fits); } this.s.wfSheet = null;
       this.s.tq = TQ0(this.s.tq); this.s.tqSheet = '';
       const t = this.turnVals();
       if (t) { Object.assign(this.s, t.u); this.day = t.day; this.hello = t.say; this.save(); }
@@ -1515,6 +1744,7 @@ class Component extends DCLogic {
   // A new calendar day: the dig opens again with the next prompt, the pieces passed come round again, the day's
   // counters start over. The run is counted by the rules already set: an answered day keeps it; a day missed is
   // covered by a held rest day, by itself; with none held the run ends. A broken run takes nothing back.
+  // The morning opener waits on Fresh from here (`morn`): it says the new day, so only the run's news gets a notice.
   turnVals() {
     const now = this.today(), n = dayNo(now) - dayNo(this.day);
     if (!(n >= 1)) return null;
@@ -1523,17 +1753,17 @@ class Component extends DCLogic {
     const dn = s.dn + n, days = k => k + (k === 1 ? ' day.' : ' days.');
     const say = ended ? ['Your run ended at ' + days(ended), 'Nothing is taken back. Best ' + s.best + ' stays. Today starts a new one.']
       : covered ? ['A rest day covered the day' + (covered === 1 ? '' : 's') + ' you missed.', 'Your run stands at ' + days(run)]
-      : ['A new day.', 'Today\u2019s dig: ' + digAt(dn).title + '.'];
-    return {day:now, say, u:{dn, dig:'', digPaid:false, digSeen:false, dgSheet:false, passed:{}, postPaid:false, t0:s.taste, run, rest}};
+      : null;
+    return {day:now, say, u:{dn, dig:'', digPaid:false, digSeen:false, dgSheet:false, passed:{}, postPaid:false, t0:s.taste, run, rest, morn:true}};
   }
-  checkDay() { if (this.s.wel) return; const t = this.turnVals(); if (!t) return; this.day = t.day; this.set(t.u); this.save(); this.toast(t.say[0], t.say[1]); }
+  checkDay() { if (this.s.wel) return; const t = this.turnVals(); if (!t) return; this.day = t.day; this.set(t.u); this.save(); if (t.say) this.toast(t.say[0], t.say[1]); }
   later(fn, ms) { const t = setTimeout(() => { this.timers = this.timers.filter(x => x !== t); fn(); }, ms); this.timers.push(t); }
   reduced() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
   with(key, k, v) { return Object.assign({}, this.s[key], {[k]: v}); }
 
   // ---------- the first minute ----------
   reset(u) { this.q = []; this.timers.forEach(clearTimeout); this.timers = []; clearTimeout(this.popT); this.popT = 0; this.drag = null; this.set(u); }
-  welDemo() { this.reset(DEMO()); }
+  welDemo() { this.reset(Object.assign(DEMO(), {morn:true})); }
   welPick() { const d = LN(this.s.welLn); this.reset(Object.assign(NEWBIE(this.s.welAv), {dlanes:d, lanes:LN(d), tour:1})); }
   // The step the walk-through is at: a detail closed any other way than the pull counts as step 3 done.
   tourAt() { const t = this.s.tour || 0; return t === 3 && !this.s.stack.length ? 4 : t; }
@@ -1578,9 +1808,12 @@ class Component extends DCLogic {
     const base = s.feed === 'fresh' ? this.fresh() : FEED.filter(k => (s.follows[P[k].by] || this.twinOf(k)) && this.laneOn(k));
     return base.filter(k => !s.liked[k] && !s.passed[k] && !s.bought[k]);
   }
-  // Today's eight: one lane on = its eight; more lanes on = dealt in turn until there are eight.
+  // Fresh is open (his word 12-17: no limit on the pieces a day): the day's new pieces first, NEW_N of each lane that is on,
+  // dealt in turn; then the earlier ones, dealt the same way. Nothing stops you; the end card comes when every piece is seen.
   lanesOn() { const on = LANE_IDS.filter(l => this.s.lanes && this.s.lanes[l]); return on.length ? on : LANE_IDS; }
-  fresh() { const on = this.lanesOn(), out = []; for (let i = 0; i < 8 && out.length < 8; i++) on.forEach(l => { if (out.length < 8) out.push(FRESH_BY[l][i]); }); return out; }
+  freshNew() { const on = this.lanesOn(), out = []; for (let i = 0; i < NEW_N; i++) on.forEach(l => out.push(FRESH_BY[l][i])); return out; }
+  fresh() { const on = this.lanesOn(), out = this.freshNew(); for (let i = NEW_N; i < FRESH_BY.w.length; i++) on.forEach(l => out.push(FRESH_BY[l][i])); return out; }
+  isNew(k) { return LANE_IDS.some(l => { const i = FRESH_BY[l].indexOf(k); return i >= 0 && i < NEW_N; }); }
   lnOf(k) { return (P[k] && P[k].ln) || 'w'; }
   laneOn(k) { return this.lanesOn().indexOf(this.lnOf(k)) >= 0; }
   // The default filter: picked in the welcome, changed in the profile. Fresh starts from it and the Issue is made from it.
@@ -1614,9 +1847,9 @@ class Component extends DCLogic {
 
   // ---------- flow ----------
   hideHint() { if (this.s.hint) this.set({hint:false}); }
-  go(tab) { const u = {tab, stack:[], tour:this.s.tour === 5 ? 0 : this.s.tour === 3 ? 4 : this.s.tour || 0, dp:0, zoom:null, sheet:null, crSheet:null, clSheet:null, crName:'', dgSheet:false, askSheet:null, ansSheet:null, tqSheet:'', post:null}; if (tab === 'inbox') u.inboxSeen = true; if (tab !== 'home' && this.s.feed === 'issue') u.stampShown = true; this.set(u); }
+  go(tab) { const u = {tab, stack:[], tour:this.s.tour === 5 ? 0 : this.s.tour === 3 ? 4 : this.s.tour || 0, dp:0, zoom:null, card:null, sheet:null, crSheet:null, fitSheet:null, fitN:null, wfSheet:null, clSheet:null, crName:'', dgSheet:false, askSheet:null, ansSheet:null, tqSheet:'', post:null, pfTab:'closet', ladAll:false, runHow:false, endMore:false}; if (tab === 'inbox') u.inboxSeen = true; if (tab !== 'home' && this.s.feed === 'issue') u.stampShown = true; this.set(u); }
   setFeed(f) {
-    const u = {feed:f, pi:0}; if (this.s.tour === 5) u.tour = 0;
+    const u = {feed:f, pi:0, runHow:false, endMore:false}; if (this.s.tour === 5) u.tour = 0;
     if (this.s.feed === 'issue' && f !== 'issue') u.stampShown = true;
     if (f === 'issue') { u.issueSeen = true; u.ianim = ''; }
     if (f === 'daily') u.digSeen = true;
@@ -1630,10 +1863,11 @@ class Component extends DCLogic {
     const s = this.s, first = !s.digPaid;
     if (s.dig === k) { this.set({dgSheet:false}); return; }
     // One worn mark a day, on the piece that answers now: a changed answer moves it.
-    const worn = Object.assign({}, s.worn); if (s.dig) worn[s.dig] = Math.max(0, (worn[s.dig] || 0) - 1); worn[k] = (worn[k] || 0) + 1;
+    // The answer is today's fit, in the lead: the old answer leaves it, the pieces tagged beside it stay.
+    const now = this.fitNow(), fu = this.fitSet([k].concat((now ? now.ks : []).filter(x => x !== k && x !== s.dig)), true), worn = fu.worn;
     // The first answer of the day adds a day to the run; every REST.every days kept earns a rest day, REST.max held.
     const run = s.run + (first ? 1 : 0), rested = first && run % REST.every === 0 && s.rest < REST.max;
-    this.set({dig:k, digPaid:true, dgSheet:false, worn, run, best:Math.max(s.best, run), rest:s.rest + (rested ? 1 : 0)});
+    this.set({dig:k, digPaid:true, dgSheet:false, worn, fits:fu.fits, run, best:Math.max(s.best, run), rest:s.rest + (rested ? 1 : 0)});
     // Your answer leads the row: bring the row back to its start so it is seen.
     this.later(() => { const r = typeof document !== 'undefined' && document.querySelector ? document.querySelector('.dgrow') : null; if (r) r.scrollLeft = 0; }, 0);
     if (first) { this.addTaste(DIG.taste); this.toast('Answered: ' + this.dg().title + '.', '+' + DIG.taste + ' Taste. Day ' + run + ' of your run.' + (rested ? ' A rest day earned.' : '')); }
@@ -1651,7 +1885,7 @@ class Component extends DCLogic {
     // The last seven days, today last: the days of the run in ink, today in the accent once answered.
     const before = s.run - (done ? 1 : 0);
     const runDays = WEEK.map((x, i) => { const n = 6 - i; return {l:WEEK[(today + 7 - n) % 7], bg:n === 0 ? (done ? '#FF4F00' : 'transparent') : n <= before ? '#141414' : 'transparent', bd:n === 0 ? '#FF4F00' : n <= before ? '#141414' : '#C9C6BF'}; });
-    const week = [1, 2, 3].map(i => digAt(s.dn - i).title).map((t, i) => ({d:DAYS[(today + 6 - i) % 7], t, cls:''})).reverse().concat([{d:DAYS[today], t:this.dg().title, cls:'now'}, {d:DAYS[(today + 1) % 7], t:'Lands at 9', cls:'nx'}]);
+    const week = [1, 2, 3].map(i => digAt(s.dn - i).title).map((t, i) => ({d:DAYS[(today + 6 - i) % 7], t, cls:''})).reverse().concat([{d:DAYS[today], t:this.dg().title, cls:'now'}, {d:DAYS[(today + 1) % 7], t:'Opens at 9', cls:'nx'}]);
     return {kick:'Daily dig \u00b7 ' + DAYS[today], title:this.dg().title + '.', line:this.dg().line + DIG.line, todo:!done, done, onAnswer:() => this.set({dgSheet:true}),
       mine:this.digTile(s.dig || 'cardigan'), mineTitle:done ? this.piece(s.dig).title : '', doneKick:'Your answer \u00b7 +' + DIG.taste + ' Taste',
       rule:(done ? 'One answer a day.' : '+' + DIG.taste + ' Taste, once a day.') + ' Every day you answer adds to your run.',
@@ -1661,7 +1895,8 @@ class Component extends DCLogic {
       runRule:'A rest day covers a day you miss. One is earned every ' + REST.every + ' days, ' + REST.max + ' held at most, never bought. A broken run takes nothing back.',
       askLabel:(a => a ? 'Your friends: ' + Object.keys(a.said).length + ' of ' + a.to.length + ' answered' : 'Ask your friends about this fit')(s.asks[s.dig]),
       onAsk:() => { if (s.asks[s.dig]) this.openDet(s.dig); else this.askOpen(s.dig); },
-      answers, ansLabel:'Today\u2019s answers \u00b7 ' + answers.length, week};
+      fitLabel:(n => n > 1 ? 'Today\u2019s fit \u00b7 ' + n + ' pieces' : 'Tag what else you have on')((this.fitNow() || {ks:[]}).ks.length), onFit:() => this.set({wfSheet:'today'}),
+      answers, ansLabel:'Today\u2019s answers \u00b7 ' + answers.length, week, howOn:!!s.runHow, onHow:() => this.set({runHow:!this.s.runHow})};
   }
   dgsV() {
     const s = this.s;
@@ -1688,9 +1923,9 @@ class Component extends DCLogic {
   }
   seePage() { this.set({tab:'home', stack:[], sheet:null, post:null, feed:'issue', ip:this.myPage(), ianim:'', issueSeen:true, stampShown:true}); }
   push(o) { this.set({stack:this.s.stack.concat([o]), draft:'', sl:0, pull:0, pullTr:'none', zoom:null, dp:0}); }
-  back() { if (this.zoomUp()) { this.zoomClose(); return; } const st = this.s.stack.slice(0, -1), u = {stack:st, draft:'', sl:0, pull:0, pullTr:'none', dp:0}; if (!st.length && this.s.tab === 'inbox') u.inboxSeen = true; if (!st.length && this.s.tour === 3) u.tour = 4; this.set(u); }
+  back() { if (this.s.card) { this.cardClose(); return; } if (this.zoomUp()) { this.zoomClose(); return; } const st = this.s.stack.slice(0, -1), u = {stack:st, draft:'', sl:0, pull:0, pullTr:'none', dp:0}; if (!st.length && this.s.tab === 'inbox') u.inboxSeen = true; if (!st.length && this.s.tour === 3) u.tour = 4; this.set(u); }
   setTop(u) { const st = this.s.stack.slice(); st[st.length - 1] = Object.assign({}, st[st.length - 1], u); this.set({stack:st}); }
-  openDet(k) { this.hideHint(); if (this.s.tour === 1 || this.s.tour === 2) this.set({tour:3}); this.push({t:'det', k}); }
+  openDet(k) { this.hideHint(); if (this.s.fitN) this.set({fitN:null}); if (this.s.tour === 1 || this.s.tour === 2) this.set({tour:3}); this.push({t:'det', k}); }
   openEarly() { if (Date.now() - this.lastDrag < 300) return; this.openDet(this.tomorrow()); }
   backFeed() { this.set({stack:[], sheet:null, post:null, tab:'home'}); }
   toast(text, sub, av) { this.q.push({text, sub:sub || '', av:av || '', hasAv:!!av}); if (!this.s.toast) this.nextToast(); }
@@ -1701,16 +1936,27 @@ class Component extends DCLogic {
     this.set({taste:nw, pop:'+' + this.popAmt + ' TASTE'});
     clearTimeout(this.popT); this.popT = setTimeout(() => { this.popT = 0; this.set({pop:''}); }, 1400);
     const r0 = rankOf(old), r1 = rankOf(nw);
-    if (r1.i > r0.i) this.toast('Rank up: you are a ' + r1.name + ' now.', RANKS[r1.i][2] + ' is open. ' + RANKS[r1.i][3]);
+    if (r1.i > r0.i) this.toast('You dug your way to ' + r1.name + '.', RANKS[r1.i][2] + ' is open. ' + RANKS[r1.i][3]);
   }
   checkUnlocks() {
     const s = this.s, un = Object.assign({}, s.unlocked); let ch = false;
-    AVS.forEach(a => { if (a.k && !un[a.id] && s[a.k] >= a.need) { un[a.id] = 1; ch = true; this.toast('New avatar unlocked: ' + a.name + ' (' + a.rar + ')!', 'Wear it from your closet.', BL(AVI[a.id])); } });
+    AVS.forEach(a => { if (a.k && !un[a.id] && s[a.k] >= a.need) { un[a.id] = 1; ch = true; this.toast('You dug up a new avatar: ' + a.name + ' (' + a.rar + ')!', 'Wear it from your closet.', BL(AVI[a.id])); } });
     if (ch) this.set({unlocked:un});
+    // Show a system the first time it matters: the first badge is said once; from then on the badges sit in Progress.
+    if (!this.s.bdgSeen) { const b = this.badgesOf(); if (b.length) { this.set({bdgSeen:true}); this.toast('Your first badge: ' + b[0].label.replace(/ \u00d7\d+$/, '') + '.', 'Badges are in your Progress now.'); } }
+    if (!this.s.flSeen && this.s.flLog.length >= REC.min) { this.set({flSeen:true}); this.toast('Your First Look record has started.', this.recOf().line + ' It is in your Progress.'); }
+  }
+  badgesOf() {
+    const s = this.s, badges = [];
+    if (s.voteCount) badges.push({icon:ICON.eye, label:'First Look ×' + s.voteCount});
+    if (!s.nu) badges.push({icon:ICON.print, label:'In print ×1'});
+    if (s.callCount >= 3) badges.push({icon:ICON.trend, label:'Trend spotter'});
+    return badges;
   }
   like(k, on) {
     const s = this.s;
-    if (on) { this.set({liked:this.with('liked', k, 1), likeOrder:[k].concat(s.likeOrder.filter(x => x !== k))}); if (s.nu && !s.firstDone) this.firstLike(k); }
+    if (on) { this.set({liked:this.with('liked', k, 1), likeOrder:[k].concat(s.likeOrder.filter(x => x !== k))}); if (s.nu && !s.firstDone) this.firstLike(k);
+      if (!this.s.eyeSeen) { const w = this.eyeWords(); if (w.length) { this.set({eyeSeen:true}); this.toast('You have an eye for ' + w[0] + '.', 'Your closet shows what your likes have in common.'); } } }
     else { const l = Object.assign({}, s.liked); delete l[k]; this.set({liked:l, likeOrder:s.likeOrder.filter(x => x !== k), closeted:s.closeted.filter(x => x !== k), crates:s.crates.map(c => c.ks.indexOf(k) >= 0 ? Object.assign({}, c, {ks:c.ks.filter(x => x !== k)}) : c)}); }
   }
   commit(kind) {
@@ -1718,7 +1964,9 @@ class Component extends DCLogic {
     this.hideHint(); buzz();
     const done = () => {
       this.set({dx:0, dy:0, fly:'', trans:'none', pi:0});
+      const wasNew = this.s.feed === 'fresh' && this.isNew(k);
       if (kind === 'like') this.like(k, true); else this.set({passed:this.with('passed', k, 1)});
+      if (wasNew && this.deck().length && !this.deck().some(x => this.isNew(x))) this.toast('That\u2019s today\u2019s new finds.', 'Keep digging: earlier ones from here.');
       const t = this.tourAt(); if (t === 4) this.set({tour:5}); else if (t && t < 4 && !this.deck().length) this.set({tour:0});
     };
     if (this.reduced()) { done(); return; }
@@ -1758,10 +2006,26 @@ class Component extends DCLogic {
   // The private vote: what would you pay? Only the poster sees the answers.
   vote(k, v) {
     if (this.s.votes[k] || !v) return;
-    const eye = this.eyeHit(this.piece(k), v);
-    this.set({votes:this.with('votes', k, v), voteCount:this.s.voteCount + 1, sl:0});
-    this.addTaste(PAY.answer + (eye ? EYE.pay : 0)); this.checkUnlocks();
+    const pc = this.piece(k), eye = this.eyeHit(pc, v), u = {votes:this.with('votes', k, v), voteCount:this.s.voteCount + 1, sl:0};
+    if (this.eyeIn(pc)) u.flLog = this.s.flLog.concat([eye ? 1 : 0]).slice(-REC.keep);  // only a judged answer is in the record
+    this.set(u);
+    this.addTaste(PAY.answer + (eye ? EYE.pay : 0));
     if (eye) this.toast('Good eye.', '+' + EYE.pay + ' Taste. Your answer sat with the middle of the group.');
+    this.checkUnlocks();  // after the answer's own notice: what it found (an avatar, the first badge) comes second
+  }
+  // Your record: of the last ten judged answers, how many sat with the middle of the group; one mark each, oldest
+  // first. "Up from" is said only when the last ten beat the ten before (a worse ten says nothing more). An answer on
+  // a piece with too few answers has no middle yet: it waits, and is said to.
+  recOf() {
+    const s = this.s, log = s.flLog || [], last = log.slice(-REC.n), n = last.length, hit = last.filter(Boolean).length;
+    const prev = log.length >= REC.n * 2 ? log.slice(-REC.n * 2, -REC.n).filter(Boolean).length : -1;
+    const wait = Object.keys(s.votes).filter(k => { const pc = this.piece(k); return pc && !this.eyeIn(pc); }).length;
+    const line = hit + ' of your ' + (n === REC.n ? 'last ' : '') + n + ' answers were close.';
+    return {has:log.length >= REC.min, line, marks:last.map(x => ({cls:x ? 'on' : 'off'})),
+      alt:line + ' Oldest first: ' + last.map(x => x ? 'close' : 'not close').join(', ') + '.',
+      note:'Filled: you sat with the middle of the group. Newest last. Only you see this.',
+      up:prev >= 0 && hit > prev ? 'Up from ' + prev + ' of the ten before.' : '',
+      wait:wait === 1 ? '1 more is waiting for the group.' : wait ? wait + ' more are waiting for the group.' : ''};
   }
   // The middle is the band that holds the middle answer (not the average, which one wild number can drag). An open-ended
   // band is held to a span (down to half its top, or one band-width up), so a far number is never a good eye.
@@ -1861,7 +2125,7 @@ class Component extends DCLogic {
     const ids = this.friends().filter(id => a.to[id]); if (!ids.length) return;
     const old = this.s.asks[a.k] || {to:[], said:{}};
     this.set({asks:this.with('asks', a.k, {to:old.to.concat(ids), said:old.said, line:a.line.trim()}), askSheet:null});
-    this.toast('Asked ' + ids.length + (ids.length === 1 ? ' friend.' : ' friends.'), 'Only they see it. Their answers land in your Inbox.');
+    this.toast('Asked ' + ids.length + (ids.length === 1 ? ' friend.' : ' friends.'), 'Only they see it. Their answers come to your Inbox.');
     // Mockup: each friend asked answers a moment later.
     ids.forEach((id, i) => this.later(() => this.askSaid(a.k, id), 1800 + i * 2600));
   }
@@ -1881,7 +2145,7 @@ class Component extends DCLogic {
   tqText() {
     const s = this.s, q = s.tq;
     return ['dig test build \u00b7 ' + this.today(), '1. Felt like: ' + (q.feel || '-'), '2. Would post a piece: ' + (q.post || '-'), '3. Got in the way: ' + (q.line.trim() || '-'),
-      'Today: liked ' + this.dayV().liked + ' of 8 \u00b7 sees ' + AND(LANES.filter(x => this.dOn().indexOf(x[0]) >= 0).map(x => x[1])), 'Closet: ' + (s.nu ? 'new' : 'the lived-in demo')].join('\n');
+      'Today: liked ' + this.dayV().liked + ' \u00b7 sees ' + AND(LANES.filter(x => this.dOn().indexOf(x[0]) >= 0).map(x => x[1])), 'Closet: ' + (s.nu ? 'new' : 'the lived-in demo')].join('\n');
   }
   // The ways out: the phone's share sheet, then the clipboard, then an old-style copy. The walker hands in its own.
   tqOut() {
@@ -1912,10 +2176,19 @@ class Component extends DCLogic {
     this.set({askIn:Object.assign({}, this.s.askIn, {thanked:true})}); this.addTaste(PAY.got);
     this.toast('@' + ASK_IN.by + ' thanked your answer.', '+' + PAY.got + ' Taste. The thanks you get pay.', BL(AVI[U[ASK_IN.by].av]));
   }
+  // Nobody followed yet: three closets to start with. First the closets of pieces you liked, then closets posting in what you see.
+  folOffer() {
+    const s = this.s, seen = {}, out = [];
+    const add = (k, liked) => { const id = P[k] && P[k].by; if (!id || !U[id] || seen[id] || s.follows[id] || out.length >= 3) return; seen[id] = 1;
+      out.push({id, av:BL(AVI[U[id].av]), why:(liked ? 'You liked their ' : 'Posted the ') + this.piece(k).title + '.', label:'Open @' + id + "'s closet", followAria:'Follow @' + id,
+        open:() => this.push({t:'user', id}), onFollow:() => this.follow(id)}); };
+    s.likeOrder.forEach(k => add(k, true)); FEED.filter(k => this.laneOn(k)).forEach(k => add(k, false));
+    return out;
+  }
   follow(id) {
     const on = !this.s.follows[id]; this.set({follows:this.with('follows', id, on ? 1 : 0)});
     if (on && this.s.fback[id]) this.toast('You and @' + id + ' are friends.', 'You follow each other, so you can ask each other about a fit.');
-    else if (on) this.toast('Following @' + id + '.', TWIN[id] ? 'Their posts, and what they like, land in Following.' : 'Their posts land in Following.');
+    else if (on) this.toast('Following @' + id + '.', TWIN[id] ? 'Their posts, and what they like, show up in Following.' : 'Their posts show up in Following.');
   }
   sendComment(k) {
     const t = this.s.draft.trim(); if (!t) return;
@@ -1941,37 +2214,123 @@ class Component extends DCLogic {
     else this.toast(a.name + ' is locked.', a.rule + ' · ' + Math.min(s[a.k], a.need) + '/' + a.need + ' so far.');
   }
 
-  // ---------- gotta have it: eight places, the scarce pick on top of free likes ----------
+  // ---------- gotta have it: one outfit of eight places, the scarce pick on top of free likes ----------
+  fit() { return fitPlace(this.s.closeted.slice().reverse()); }
   closet(k, stay) {
     const s = this.s;
     if (s.closeted.indexOf(k) >= 0) { this.set({closeted:s.closeted.filter(x => x !== k)}); return; }
-    if (s.closeted.length >= CL_MAX) { this.set({clSheet:{k}}); return; }
+    if (s.closeted.length >= CL_MAX || !fitRoom(this.fit(), k)) { this.set({clSheet:{k}}); return; }
     if (!s.liked[k]) this.like(k, true);
     const u = {closeted:[k].concat(this.s.closeted)}; if (!stay) u.clSheet = null; this.set(u);
-    if (u.closeted.length === CL_MAX) this.toast('Eight of eight.', 'A ninth means one goes.');
+    if (u.closeted.length === CL_MAX) this.toast('Eight of eight.', 'The outfit is full. A ninth means one goes.');
+    else if (u.closeted.length === FIT_MIN) this.toast('That makes an outfit.', 'People who open one of these pieces can see it.');
   }
   clSwap(out, k) {
     const a = this.piece(out), b = this.piece(k); if (!this.s.liked[k]) this.like(k, true);
     this.set({closeted:[k].concat(this.s.closeted.filter(x => x !== out && x !== k)), clSheet:null});
     this.toast('Swapped.', b.title + ' is in, ' + a.title + ' is out. Your like on it stays.');
   }
+  // A board of eight places: yours (`mine`: an empty place opens the pick from your likes) or someone else's.
+  fitSlots(at, mine) {
+    const none = this.ph(this.piece('halter'), 0);
+    return FIT.map((f, i) => { const k = at[i], pc = k ? this.piece(k) : null;
+      return pc ? {on:true, off:false, plus:false, dis:'false', kind:f[1], ph:this.ph(pc, 0), label:f[1] + ': ' + pc.title + '. Open it.', onClick:() => { if (this.s.fitSheet) this.set({fitSheet:null}); this.openDet(k); }}
+        : {on:false, off:true, plus:mine, dis:mine ? 'false' : 'true', kind:f[1], ph:none, label:f[1] + (mine ? ', empty. Pick from your likes.' : ', empty.'), onClick:() => { if (mine) this.set({clSheet:{k:'', at:i}}); }}; });
+  }
   clV() {
-    const s = this.s, n = s.closeted.length, slots = [], none = this.ph(this.piece('halter'), 0);
-    for (let i = 0; i < CL_MAX; i++) { const k = s.closeted[i], pc = k ? this.piece(k) : null;
-      slots.push(pc ? {on:true, off:false, ph:this.ph(pc, 0), label:pc.title + ', in your eight. Open it.', onClick:() => this.openDet(k)}
-        : {on:false, off:true, ph:none, label:'Empty place, ' + (i + 1) + ' of ' + CL_MAX + '. Pick from your likes.', onClick:() => this.set({clSheet:{k:''}})}); }
-    return {head:'Gotta have it · ' + n + ' of ' + CL_MAX, score:'First in · ' + s.firstIn, slots,
-      line:n ? 'First in counts the people who picked a piece after you did. How many picked it is never shown.' + (s.firstIn ? ' Mockup: an invented number.' : '')
-        : 'Eight places for the pieces you gotta have. Liking stays free. These eight are your pick.'};
+    const s = this.s, n = s.closeted.length;
+    // Before the first pick the eight places are one row; the first pick opens them.
+    // What the eight did: the Issue's count and the people who picked after you, as sentences. With a pick and no result
+    // yet, what comes next.
+    const won = (s.nu ? [] : [EARLY.length + ' of your eight made Issue ' + ISSUE.no + '.']).concat(s.firstIn ? [s.firstIn + (s.firstIn === 1 ? ' person' : ' people') + ' picked one' + (s.nu ? ' of your eight' : '') + ' after you. Mockup: an invented number.'] : []);
+    if (!won.length && n) won.push('Issue ' + NEXT.no + ' is picked from this week\u2019s likes. If one of your eight is in it, you called it.');
+    return {head:'Gotta have it \u00b7 ' + n + ' of ' + CL_MAX, hasWon:won.length > 0, won:won.join(' '), canShare:this.cardKinds().indexOf('call') >= 0, onShare:() => this.cardOpen('call'), slots:this.fitSlots(this.fit(), true),
+      open:n > 0, shut:!n, firstLabel:'Gotta have it. Pick your first piece from your likes.', onFirst:() => this.set({clSheet:{k:'', at:7}}),
+      line:!n ? 'Eight places make one outfit. Fill them from your likes. Likes are unlimited.'
+        : n < FIT_MIN ? 'An outfit starts at three pieces. Then people who open one of them can see it.'
+        : 'People who open one of these pieces can see your outfit.'};
   }
   cqV() {
-    const s = this.s, sh = s.clSheet || {k:''}, k = sh.k, n = s.closeted.length, label = 'Gotta have it · ' + n + ' of ' + CL_MAX, close = () => this.set({clSheet:null});
-    if (k) { const pc = this.piece(k);
-      const rows = s.closeted.map(c => { const o = this.piece(c); return {name:o.title, meta:'Take out', label:'Take out ' + o.title + ' and add ' + pc.title, onClick:() => this.clSwap(c, k)}; });
-      return {label, title:'Eight places, all taken.', note:'To add the ' + pc.title + ', one goes. Your like on it stays.', hasRows:rows.length > 0, rows, done:'Keep my eight', close}; }
-    const rows = n >= CL_MAX ? [] : s.likeOrder.filter(c => s.closeted.indexOf(c) < 0).map(c => { const o = this.piece(c); return {name:o.title, meta:'Add', label:'Add ' + o.title + ' to your eight', onClick:() => this.closet(c, true)}; });
+    const s = this.s, sh = s.clSheet || {k:''}, k = sh.k, n = s.closeted.length, at = this.fit(), label = 'Gotta have it \u00b7 ' + n + ' of ' + CL_MAX, close = () => this.set({clSheet:null});
+    if (k) { const pc = this.piece(k), kd = kindOf(k);
+      // Only the pieces whose going would make room: the one in its kind's place and the ones in the open places.
+      const rows = at.filter((c, i) => !!c && (FIT[i][0] === kd || FIT[i][0] === 'any')).map(c => { const o = this.piece(c); return {name:o.title, meta:'Take out', label:'Take out ' + o.title + ' and add ' + pc.title, onClick:() => this.clSwap(c, k)}; });
+      return {label, title:n >= CL_MAX ? 'Eight places, all taken.' : 'No open place for it.', note:(n >= CL_MAX ? '' : kd === 'any' ? 'The two open places are taken. ' : 'Its own place and the two open places are taken. ') + 'To add the ' + pc.title + ', one goes. Your like on it stays.', hasRows:rows.length > 0, rows, done:'Keep my outfit', close}; }
+    const slot = typeof sh.at === 'number' && FIT[sh.at] ? FIT[sh.at] : FIT[7];
+    const rows = s.likeOrder.filter(c => s.closeted.indexOf(c) < 0 && fitRoom(at, c) && (slot[0] === 'any' || kindOf(c) === slot[0])).map(c => { const o = this.piece(c); return {name:o.title, meta:'Add', label:'Add ' + o.title + ' to your outfit', onClick:() => this.closet(c, true)}; });
     return {label, title:'Pick from your likes', hasRows:rows.length > 0, rows, done:'Done', close,
-      note:n >= CL_MAX ? 'Eight of eight. A ninth means one goes.' : rows.length ? 'Likes are free. A place is not: eight in all.' : 'Nothing to pick yet. Like a piece first: drag a card right.'};
+      note:n >= CL_MAX ? 'Eight of eight. A ninth means one goes.' : rows.length ? 'Likes are free. A place is not: eight in all.' : slot[0] === 'any' ? (s.likeOrder.length && s.likeOrder.every(c => s.closeted.indexOf(c) >= 0) ? 'Every piece you liked is in. Like more to fill the rest.' : 'Nothing to pick yet. Like a piece first: drag a card right.') : 'Nothing for this place yet. Like a piece first: drag a card right.'};
+  }
+  // His idea (12-17): a piece shows the outfits people made with it. Three, and "See more" adds three on request (his "A",
+  // 12-17 21:05); never how many: the number of outfits a piece is in would be the number of people who picked it, which
+  // stays hidden. So no total is written anywhere, and the list stops at FIT_CAP however many there are (the stop is jack's).
+  // Yours first, then people you follow. The longer list lasts while the piece is open; it is not saved.
+  fitIds(k) {
+    const s = this.s, ids = Object.keys(FITS).filter(id => FITS[id].indexOf(k) >= 0);
+    const fol = ids.filter(id => s.follows[id]), rest = ids.filter(id => !s.follows[id]);
+    return (s.closeted.length >= FIT_MIN && s.closeted.indexOf(k) >= 0 ? ['me'] : []).concat(fol, rest);
+  }
+  fitsShown(total, n) { return Math.min(total, FIT_CAP, Math.max(FIT_SHOW, n || 0)); }
+  fitsLeft(total, shown) { return shown < Math.min(total, FIT_CAP); }
+  fitsN(k) { const f = this.s.fitN; return this.fitsShown(this.fitIds(k).length, f && f.k === k ? f.n : 0); }
+  fitsOf(k) { return this.fitIds(k).slice(0, this.fitsN(k)).map(id => this.fitCard(id, k)); }
+  fitsMore(k) { this.set({fitN:{k, n:this.fitsN(k) + FIT_SHOW}}); }
+  fitCard(id, k) {
+    const me = id === 'me', ks = (me ? this.fit() : fitPlace(FITS[id])).filter(Boolean), show = [k].concat(ks.filter(x => x !== k)).slice(0, 4);
+    const cell = i => { const x = show[i], o = this.ph(this.piece(x || k), 0); return {on:!!x, off:!x, url:o.url, width:o.width, left:o.left}; };
+    return {name:me ? 'You' : '@' + id, avUrl:BL(AVI[me ? this.s.myAv : U[id].av]), a:cell(0), b:cell(1), c:cell(2), d:cell(3),
+      label:(me ? 'Your outfit' : '@' + id + '\u2019s outfit') + ' with the ' + this.piece(k).title + '. Open it.', open:() => this.set({fitSheet:id})};
+  }
+  obV() {
+    const id = this.s.fitSheet || '', me = id === 'me', ok = me || !!FITS[id], close = () => this.set({fitSheet:null});
+    return {label:'Gotta have it', title:me ? 'Your outfit' : ok ? '@' + id : '', aria:me ? 'Your outfit' : 'The outfit of @' + id, slots:this.fitSlots(!ok ? [] : me ? this.fit() : fitPlace(FITS[id]), false),
+      note:me ? 'Built from the pieces you like. Tap a piece to open it.' : 'Tap a piece to open it. Mockup: an invented outfit.', hasCloset:ok && !me, closetLabel:'Open @' + id + '\u2019s closet',
+      onCloset:() => { this.set({fitSheet:null}); this.push({t:'user', id}); }, close};
+  }
+  // ---------- fits: what you wore, one a day; a piece is added the day you wear it ----------
+  ownKs() { const s = this.s; return s.posts.map(p => p.key).concat(s.nu ? [] : ['cardigan', 'flares']); }
+  fitNow() { const f = this.s.fits[0]; return f && f.dn === this.s.dn ? f : null; }
+  // Today's fit with these pieces: one worn mark a day for each piece in it; a piece that leaves gives its mark back.
+  fitSet(ks, dig) {
+    const s = this.s, now = this.fitNow(), old = now ? now.ks : [], worn = Object.assign({}, s.worn), rest = now ? s.fits.slice(1) : s.fits;
+    old.filter(k => ks.indexOf(k) < 0).forEach(k => { worn[k] = Math.max(0, (worn[k] || 0) - 1); });
+    ks.filter(k => old.indexOf(k) < 0).forEach(k => { worn[k] = (worn[k] || 0) + 1; });
+    return {worn, fits:ks.length ? [{dn:s.dn, ks, dig:!!dig}].concat(rest) : rest};
+  }
+  // keep = put it in and leave it in (a new post). A fit by itself pays no Taste: the piece you add does, as a post.
+  fitTag(k, keep) {
+    const s = this.s, now = this.fitNow(), ks0 = now ? now.ks : [], on = ks0.indexOf(k) >= 0;
+    if (on && keep) return;
+    if (on && s.dig === k) { this.toast('It answers today\u2019s dig.', 'Change your answer on Daily to take it out.'); return; }
+    this.set(this.fitSet(on ? ks0.filter(x => x !== k) : ks0.concat([k]), !!s.dig));
+    if (!now) this.toast('Today\u2019s fit is in your closet.', 'Tag the rest as you put it on.');
+  }
+  fitAdd() { this.set({wfSheet:null}); this.startPost(false, true); }
+  dayAgo(n) { const today = (new Date().getDay() + 6) % 7; return n <= 0 ? 'Today' : n === 1 ? 'Yesterday' : n < 7 ? DAYS[(today + 7 - n) % 7] : n + ' days ago'; }
+  wfCard(f, id, i) {
+    const me = id === 'me', n = me ? this.s.dn - f.dn : f.ago, pc = this.piece(f.ks[0]), day = this.dayAgo(n), dig = me && f.dig ? digAt(f.dn).title : '';
+    const count = f.ks.length === 1 ? '1 piece' : f.ks.length + ' pieces';
+    return {ph:this.ph(pc, pc.slices.length - 1), name:day, sub:count, label:(me ? 'Your fit, ' : '@' + id + '\u2019s fit, ') + day.toLowerCase() + ', ' + count + (dig ? ', for ' + dig : '') + '. Open it.',
+      open:() => this.set({wfSheet:me && n <= 0 ? 'today' : {id, i}})};
+  }
+  wfV() {
+    const s = this.s, now = this.fitNow(), n = s.fits.length;
+    return {head:'Fits you wore' + (n ? ' \u00b7 ' + n : ''), side:now ? 'Today is in' : 'Today is open', todo:!now, cards:s.fits.map((f, i) => this.wfCard(f, 'me', i)), onLog:() => this.set({wfSheet:'today'}),
+      line:!n ? 'A fit is what you had on that day. Tag the pieces as you put them on; a new piece joins your closet then.' : now ? 'Tap today to tag more as you put it on.' : 'Today is open: tag what you have on.'};
+  }
+  wfsV() {
+    const s = this.s, sh = s.wfSheet, close = () => this.set({wfSheet:null}), today = (new Date().getDay() + 6) % 7;
+    const row = (k, o) => { const pc = this.piece(k); return Object.assign({ph:this.ph(pc, pc.slices.length - 1), title:pc.title, meta:pc.size, on:false}, o); };
+    if (sh && typeof sh === 'object') {
+      const me = sh.id === 'me', f = (me ? s.fits : UFITS[sh.id] || [])[sh.i];
+      if (f) { const day = this.dayAgo(me ? s.dn - f.dn : f.ago), dig = me && f.dig ? digAt(f.dn).title : '';
+        return {kick:me ? 'A fit you wore' : '@' + sh.id + ' wore', title:day + (dig ? ' \u00b7 ' + dig : ''), note:'Tap a piece to open it.' + (me ? '' : ' Mockup: an invented fit.'), hasRows:true, rowsLabel:'The pieces',
+          rows:f.ks.map(k => row(k, {label:'Open the ' + this.piece(k).title, onClick:() => { this.set({wfSheet:null}); this.openDet(k); }})), canAdd:false, onAdd:close, close}; }
+    }
+    const now = this.fitNow(), ks = now ? now.ks : [];
+    const rows = this.digPieces().filter(k => !this.piece(k).home).map(k => { const on = ks.indexOf(k) >= 0, pc = this.piece(k); return row(k, {on, meta:on ? (s.dig === k ? 'Answers today\u2019s dig' : 'Wearing') : pc.size, label:(on ? 'Wearing the ' : 'Tag the ') + pc.title, onClick:() => this.fitTag(k)}); });
+    return {kick:'Today\u2019s fit \u00b7 ' + DAYS[today], title:'What do you have on?', hasRows:rows.length > 0, rowsLabel:'From your closet', rows, canAdd:true, onAdd:() => this.fitAdd(), close,
+      note:rows.length ? 'Tag the pieces you are wearing. One not in your closet yet? Add it now, the day you wear it.' : 'Start with one piece you have on. No need to add your whole closet: the rest can come the day you wear it.'};
   }
   // ---------- crates: named sets of liked pieces, a light layer on Likes; private until shared ----------
   crOf(k) { return this.s.crates.filter(c => c.ks.indexOf(k) >= 0); }
@@ -2069,7 +2428,129 @@ class Component extends DCLogic {
     this.set({inbox:this.with('inbox', 'called', 1), callCount:this.s.callCount + 1});
     this.addTaste(25); this.checkUnlocks();
   }
-  // Called it, the Issue way: each piece you liked early that made the Issue counts as a call.
+  // ---------- the share card: one picture for outside the app ----------
+  // Three cards: "Called it" (what your eight did), your page in the Issue, your rank (from the second rank up; the
+  // first rank is where everyone starts). Each carries dig.style, your closet's name and its avatar; none carries a
+  // price, a like count or Taste, and a person in a picture keeps the avatar over the face. The phone's own share sheet
+  // sends it: the app sends nothing itself and holds no address. The walker hands in its own ways out.
+  cardKinds() { const s = this.s; return (!s.nu && EARLY.length ? ['call'] : []).concat(this.myPage() > 0 ? ['page'] : []).concat(rankOf(s.taste).i > 0 ? ['rank'] : []); }
+  cardOf(kind) {
+    const s = this.s;
+    const pic = (k, last) => { const pc = this.piece(k), i = last ? pc.slices.length - 1 : 0, p = this.ph(pc, i); return {url:p.url, n:pc.n, sl:pc.slices[i], av:!!p.av, avUrl:p.avUrl, box:p.av ? avBox(pc.img, pc.av) : null, title:pc.title}; };
+    const c = {kind, by:'@your.closet', avUrl:BL(AVI[s.myAv]), foot:'dig.style', pitch:'One-of-a-kind looks, from real closets.', tag:'', head:'', line:'', pics:[]};
+    if (kind === 'call') Object.assign(c, {tag:'ISSUE ' + ISSUE.no + ' \u00b7 CALLED IT', head:'Called it.', line:EARLY.length + ' of my eight made Issue ' + ISSUE.no + '.', pics:EARLY.slice(0, 4).map(k => pic(k, false))});
+    else if (kind === 'page') Object.assign(c, {tag:'ISSUE ' + ISSUE.no + ' \u00b7 ' + ISSUE.title.toUpperCase(), head:'I\u2019m in the Issue.', line:'Page ' + two(this.myPage()) + '. ' + this.piece(ISSUE.mine.k).title + '.', pics:[pic(ISSUE.mine.k, true)]});
+    else Object.assign(c, {tag:'RANK', head:rankOf(s.taste).name + '.', line:'My rank on dig. Earned by what I add.'});
+    c.alt = [c.head, c.line].concat(c.pics.map(p => p.title + '.')).concat([c.by + '.', c.foot]).join(' ');
+    return c;
+  }
+  cardOut() {
+    const p = this.props || {}, n = typeof navigator !== 'undefined' ? navigator : null, d = typeof document !== 'undefined' && document.createElement && document.body ? document : null;
+    const wv = !!n && /; wv\)/.test(n.userAgent || ''); // the Android test build's page: no share sheet, no downloads
+    return {make:'cardMake' in p ? p.cardMake : d ? c => this.cardDraw(c) : null,
+      can:'cardCan' in p ? p.cardCan : f => { try { return !!(n && n.canShare && n.canShare({files:[f]})); } catch (e) { return false; } },
+      share:'cardShare' in p ? p.cardShare : n && n.share ? f => n.share({files:[f]}) : null,
+      save:'cardSave' in p ? p.cardSave : d && !wv ? (f, url) => { const a = d.createElement('a'); a.href = url; a.download = f.name || 'dig.png'; a.style.display = 'none'; d.body.appendChild(a); a.click(); d.body.removeChild(a); } : null};
+  }
+  cardDrop() { const u = this.cardUrl; this.cardUrl = ''; this.cardFile = null; if (u && typeof URL !== 'undefined' && URL.revokeObjectURL && typeof setTimeout !== 'undefined') setTimeout(() => { try { URL.revokeObjectURL(u); } catch (e) {} }, 8000); }
+  cardOpen(kind) {
+    if (this.cardKinds().indexOf(kind) < 0) return;
+    const c = this.cardOf(kind), o = this.cardOut(), id = this.cardN = (this.cardN || 0) + 1;
+    this.cardDrop(); this.set({card:{kind, st:'making', url:'', way:'none'}});
+    const live = () => this.cardN === id && !!this.s.card;
+    const none = () => { if (live()) this.set({card:{kind, st:'text', url:'', way:'none'}}); };
+    const got = r => {
+      if (!r || !r.file || !r.url) return none();
+      if (!live()) { try { if (typeof URL !== 'undefined' && URL.revokeObjectURL) URL.revokeObjectURL(r.url); } catch (e) {} return; }
+      this.cardFile = r.file; this.cardUrl = r.url;
+      this.set({card:{kind, st:'ready', url:r.url, way:o.share && o.can && o.can(r.file) ? 'share' : o.save ? 'save' : 'none'}});
+    };
+    this.later(() => this.zFocus('.scd button'), 0);
+    if (!o.make) return none();
+    let r; try { r = o.make(c); } catch (e) { return none(); }
+    if (r && typeof r.then === 'function') r.then(got, none); else got(r);
+  }
+  cardClose() { if (!this.s.card) return; this.cardN = (this.cardN || 0) + 1; this.set({card:null}); this.cardDrop(); }
+  cardSend() {
+    const cd = this.s.card, f = this.cardFile; if (!cd || cd.st !== 'ready' || !f) return;
+    const o = this.cardOut();
+    const save = () => {
+      if (!o.save) { this.toast('That did not go through.', 'Take a screenshot to share it.'); return; }
+      try { o.save(f, cd.url); } catch (e) { this.toast('That did not go through.', 'Take a screenshot to share it.'); return; }
+      this.cardClose(); this.toast('Saved.', 'The picture is with your downloads.');
+    };
+    // Backing out of the share sheet is not a send; a share the page is not allowed falls to the save.
+    if (cd.way === 'share' && o.share) this.tqDo(o.share, f, () => this.cardClose(), e => { if (e && e.name === 'AbortError') return; save(); }); else save();
+  }
+  cardV() {
+    const cd = this.s.card, no = () => {};
+    if (!cd) return {on:false, kind:'', label:'', tag:'', head:'', line:'', by:'', foot:'', alt:'', url:'', hasPic:false, making:false, isText:false, canSend:false, sendLabel:'', hasNote:false, note:'', onSend:no, close:no, onKey:no};
+    const c = this.cardOf(cd.kind), ready = cd.st === 'ready', can = ready && cd.way !== 'none';
+    return {on:true, kind:cd.kind, label:'Share card. ' + c.head, tag:c.tag, head:c.head, line:c.line, by:c.by, foot:c.foot, alt:c.alt, url:cd.url,
+      hasPic:ready, making:cd.st === 'making', isText:cd.st === 'text', canSend:can, sendLabel:cd.way === 'share' ? 'Share the picture' : 'Save the picture',
+      hasNote:cd.st !== 'making' && !can, note:'Take a screenshot to share it.', onSend:() => this.cardSend(), close:() => this.cardClose(),
+      onKey:e => { if (e && e.key === 'Escape') { if (e.preventDefault) e.preventDefault(); this.cardClose(); } }};
+  }
+  // The picture, 1080 x 1920 (a story), in the house look. Everything on it comes from cardOf(); it stays inside the
+  // part of a story that the phone's own buttons leave clear.
+  cardDraw(c) {
+    const d = document, W = 1080, H = 1920, M = 84, INK = '#141414', SUB = '#3E3C38';
+    const load = u => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error('picture')); i.src = u; });
+    const fonts = d.fonts && d.fonts.load ? Promise.all(['800 96px Inter', '600 96px Inter', '500 32px Inter', '400 44px Inter', '500 28px "JetBrains Mono"'].map(f => d.fonts.load(f))).catch(() => null) : Promise.resolve(null);
+    return Promise.all([fonts, load(c.avUrl), Promise.all(c.pics.map(p => load(p.url))), Promise.all(c.pics.map(p => p.av ? load(p.avUrl) : null))]).then(r => {
+      const av = r[1], ims = r[2], avs = r[3], cv = d.createElement('canvas'); cv.width = W; cv.height = H;
+      const x = cv.getContext('2d'); if (!x) throw new Error('2d');
+      const sans = (w, px) => w + ' ' + px + 'px Inter, system-ui, sans-serif', mono = px => '500 ' + px + 'px "JetBrains Mono", ui-monospace, monospace';
+      const text = (t, tx, ty, font, fill, ls) => { x.font = font; x.fillStyle = fill; try { x.letterSpacing = ls || '0px'; } catch (e) {} x.fillText(t, tx, ty); return x.measureText(t).width; };
+      const fit = (t, font, w) => { x.font = font; try { x.letterSpacing = '0px'; } catch (e) {} if (x.measureText(t).width <= w) return t; let u = t; while (u.length > 1 && x.measureText(u + '\u2026').width > w) u = u.slice(0, -1); return u.replace(/\s+$/, '') + '\u2026'; };
+      const rule = y => { x.fillStyle = INK; x.fillRect(M, y, W - 2 * M, 3); };
+      const frame = (fx, fy, fw, fh) => { x.strokeStyle = INK; x.lineWidth = 3; x.strokeRect(fx + 1.5, fy + 1.5, fw - 3, fh - 3); };
+      x.fillStyle = '#ECEAE5'; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+      // the wordmark and the tag
+      const wm = text('dig', M - 4, 330, sans(800, 100), INK, '-4px'); text('.', M - 4 + wm, 330, sans(800, 100), '#FF4F00');
+      x.textAlign = 'right'; text(c.tag, W - M, 326, mono(28), SUB, '2px'); x.textAlign = 'left';
+      rule(376);
+      // the words
+      let hp = 148; x.font = sans(600, hp); try { x.letterSpacing = '-4px'; } catch (e) {}
+      while (hp > 84 && x.measureText(c.head).width > W - 2 * M) { hp -= 6; x.font = sans(600, hp); }
+      text(c.head, M - 6, 556, sans(600, hp), INK, '-4px');
+      text(fit(c.line, sans(400, 44), W - 2 * M), M, 636, sans(400, 44), SUB);
+      // the pictures: pieces in frames, or the avatar for a rank
+      const AY = 716, AH = 690, AW = W - 2 * M, gap = 24, n = c.pics.length;
+      if (n) {
+        const cols = n > 1 ? 2 : 1, rows = Math.ceil(n / cols), th = c.kind === 'page' ? 0 : 62;
+        const fh = Math.floor(Math.min((AH - (rows - 1) * gap) / rows - th, ((AW - (cols - 1) * gap) / cols) * 4 / 3)), fw = Math.floor(fh * 3 / 4);
+        c.pics.forEach((p, i) => {
+          const fx = M + (i % cols) * (fw + gap), fy = AY + Math.floor(i / cols) * (fh + th + gap), im = ims[i], sw = im.naturalWidth / p.n;
+          x.fillStyle = '#D9D6CF'; x.fillRect(fx, fy, fw, fh);
+          x.drawImage(im, p.sl * sw, 0, sw, im.naturalHeight, fx, fy, fw, fh);
+          if (p.av && avs[i] && p.box) x.drawImage(avs[i], fx + p.box.l / 100 * fw, fy + p.box.t / 100 * fh, p.box.w / 100 * fw, p.box.h / 100 * fh);
+          frame(fx, fy, fw, fh);
+          if (th) text(fit(p.title, sans(500, 32), fw), fx, fy + fh + 44, sans(500, 32), INK);
+        });
+      } else {
+        const a = 520; x.fillStyle = '#FAFAF8'; x.fillRect(M, AY, a, a); x.drawImage(av, M + 40, AY + 40, a - 80, a - 80); frame(M, AY, a, a);
+      }
+      // whose it is, and where to find it
+      rule(1452);
+      x.drawImage(av, M, 1486, 92, 92);
+      text(c.by, M + 116, 1548, sans(600, 42), INK, '-1px');
+      x.textAlign = 'right'; text(c.foot, W - M, 1548, mono(40), INK, '1px'); x.textAlign = 'left';
+      text(c.pitch, M, 1640, sans(400, 36), SUB);
+      return new Promise((ok, bad) => cv.toBlob(b => { if (!b) return bad(new Error('blob')); try { ok({file:new File([b], 'dig-' + c.kind + '.png', {type:'image/png'}), url:URL.createObjectURL(b)}); } catch (e) { bad(e); } }, 'image/png'));
+    });
+  }
+  // Your eye. A piece's words: its trends first, then its own.
+  eyeOf(k) { return FORECAST.rows.filter(r => r.ks.indexOf(k) >= 0 || Object.keys(r.by).some(l => r.by[l] === k)).map(r => r.name.toLowerCase()).concat(EYE_WORDS[k] || []); }
+  // What two or more of your likes share, the most shared first; on a tie the older habit stays in front.
+  eyeWords() {
+    const s = this.s, ks = s.likeOrder.slice().reverse().concat(Object.keys(s.liked).filter(k => s.likeOrder.indexOf(k) < 0)).filter(k => !!s.liked[k]);
+    const n = {}, seen = [];
+    ks.forEach(k => this.eyeOf(k).forEach(w => { if (!n[w]) { n[w] = 0; seen.push(w); } n[w]++; }));
+    return seen.filter(w => n[w] >= 2).sort((a, b) => n[b] - n[a] || seen.indexOf(a) - seen.indexOf(b)).slice(0, EYE_MAX);
+  }
+  eyeV() { const w = this.eyeWords().join(', '); return {on:!!w, words:w ? w[0].toUpperCase() + w.slice(1) : '', line:'What your likes have in common. Only you see it.'}; }
+  // Called it, the Issue way: each piece of your eight that made the Issue counts as a call.
   collectEarly() {
     if (this.s.inbox.early) return;
     this.set({inbox:this.with('inbox', 'early', 1), callCount:this.s.callCount + EARLY.length});
@@ -2145,7 +2626,7 @@ class Component extends DCLogic {
 
   // ---------- post flow ----------
   // A post begun from the daily dig carries `dig`: once posted it is today's answer.
-  startPost(dig) { this.set({post:{step:'cat', dig:dig === true}, stack:this.s.stack.concat([{t:'post'}]), sheet:null}); }
+  startPost(dig, fit) { this.set({post:{step:'cat', dig:dig === true, fit:fit === true}, stack:this.s.stack.concat([{t:'post'}]), sheet:null}); }
   setPost(u) { this.set({post:Object.assign({}, this.s.post, u)}); }
   pickCat(i) { const c = CATS[i]; this.setPost({step:'cam', cat:i, shot:0, ox:START[0][0], oy:START[0][1], stars:[], rated:0, cover:3, title:c.title, size:c.size, found:c.found, why:c.why}); }
   closePost() { this.set({post:null, stack:this.s.stack.filter(x => x.t !== 'post')}); }
@@ -2188,8 +2669,8 @@ class Component extends DCLogic {
     this.set({posts:[post].concat(s.posts), nextCode:s.nextCode + 1, postPaid:true, post:Object.assign({}, po, {step:'done', code, key, paid})});
     if (paid) this.addTaste(PAY.post);
     const av = s.nu && s.posts.length === 1 ? this.nextStarter() : '';
-    if (av) { const a = AVS.find(x => x.id === av); this.set({unlocked:this.with('unlocked', av, 1)}); this.toast('New avatar unlocked: ' + a.name + ' (' + a.rar + ')!', 'Your first post found it. Wear it from your closet.', BL(AVI[av])); }
-    if (po.dig) this.digAnswer(key);
+    if (av) { const a = AVS.find(x => x.id === av); this.set({unlocked:this.with('unlocked', av, 1)}); this.toast('You dug up a new avatar: ' + a.name + ' (' + a.rar + ')!', 'Your first post found it. Wear it from your closet.', BL(AVI[av])); }
+    if (po.dig) this.digAnswer(key); else if (po.fit && !CATS[po.cat].home) this.fitTag(key, true);  // a home piece is not worn: it only joins the closet
   }
 
   // ---------- views ----------
@@ -2205,7 +2686,7 @@ class Component extends DCLogic {
     const last = pc.slices.length - 1, nph = pc.slices.length, dp = clamp(s.dp || 0, 0, last), mi = dp === 0 ? last : dp - 1, mag = this.ph(pc, mi);
     const angles = pc.slices.slice(0, last).map((x, i) => { const o = this.ph(pc, i); return Object.assign(o, {cap:'0' + (i + 1) + ' · ' + pc.labels[i], zoom:e => this.zoomOpen(k, i, e), zoomLabel:o.alt + ' Open full screen.'}); });
     const pg = this.ipages().findIndex(p => p.k === k), inIssue = k === ISSUE.mine.k || LANE_IDS.some(l => ISSUE.by[l].some(p => p.k === k)), po = s.posts.find(x => x.key === k);
-    const facts = [['Fresh', pc.early ? 'Lands tomorrow at 9. You see it tonight.' : ''], ['Styled', pc.kind], ['In print', pg >= 0 ? 'Issue ' + ISSUE.no + ' · page ' + (pg + 1) : inIssue ? 'Issue ' + ISSUE.no : ''],
+    const facts = [['Fresh', pc.early ? 'Out tomorrow at 9. You see it tonight.' : ''], ['Styled', pc.kind], ['In print', pg >= 0 ? 'Issue ' + ISSUE.no + ' · page ' + (pg + 1) : inIssue ? 'Issue ' + ISSUE.no : ''],
       ['Issue', po && po.issue ? 'Entered for Issue ' + NEXT.no + ' · ' + NEXT.title : '']].filter(f => f[1]).map(f => ({k:f[0], v:f[1]}));
     // The passport: where it was found, every closet it has lived in on dig, and its worn marks. Never a price.
     const cl = (pc.past || []).concat([pc.by]), moved = !!(pc.bought || (pc.mine && pc.sold));
@@ -2223,7 +2704,7 @@ class Component extends DCLogic {
         const mx = Math.max(v[0], v[1], v[2]), top = [0, 1, 2].find(i => v[i] === mx);
         rows = BANDS.map((l, i) => ({label:l, n:v[i], w:(v[i] / mx * 100) + '%'}));
         ownNote = 'Most say ' + (top === 0 ? BANDS[0].toLowerCase() : BANDS[top]) + ' · ' + n + ' answers · ' + v[3] + ' never seen one';
-      } else ownNote = 'First Look is answering now. Results land in your Inbox.';
+      } else ownNote = 'First Look is answering now. Results come to your Inbox.';
     }
     const nl = n => n + (n === 1 ? ' like' : ' likes');
     const comments = (C[k] || []).map((c, i) => { const id = k + ':' + i, on = !!s.cliked[id], n = c[3] + (on ? 1 : 0);
@@ -2236,7 +2717,7 @@ class Component extends DCLogic {
       if (b) note = 'Yours · paid ' + money(b.total) + (b.state === 'held' ? ' · held until you confirm' : b.state === 'dispute' ? ' · held while it is sorted' : '');
       else { const lk = !!s.liked[k]; fa = {on:true, label:lk ? 'Liked' : 'Like', click:() => this.like(k, !lk), hd:'block', fill:lk ? '#141414' : 'none', pressed:lk, bg:'#FF4F00', fg:'#141414'}; fb = Object.assign({on:true, label:'Offer', click:() => this.openSheet('offer', k)}, INK); }
     } else if (pc.sold) note = 'Sold for $' + pc.sold + ' · paid, released when they confirm';
-    else note = 'Offers land in your Inbox. You never have to say yes.';
+    else note = 'Offers come to your Inbox. You never have to say yes.';
     if (note) cols = '1fr';
     const u = U[pc.by] || {av:'sunny', sold:0, taste:0}, fol = !!s.follows[pc.by];
     return {title:pc.title, code:pc.code + ' · ' + pc.cat.toUpperCase(), mag, magCap:mi === last ? 'Styled pic · ' + (pc.kind || 'Worn') : '0' + (mi + 1) + ' · ' + pc.labels[mi], angles, facts,
@@ -2251,12 +2732,13 @@ class Component extends DCLogic {
       flHead:other ? 'First Look: your call' : 'First Look said · only you see this', flQ:other ? 'What would you pay?' : 'What they would pay',
       canPrice:other && !voted, canNever:other && (!voted || nev), neverOn:nev, onNever:() => this.neverSeen(k), slCols:other && !voted ? '1fr 1fr' : '1fr',
       sVal:String(sl), sMax:STOPS.length, sNum:sv ? callLabel(sv) : '—', sText:sv ? callLabel(sv).replace('$', '') + ' dollars' : 'No number yet',
-      sHint:sv ? 'Your number. Only the poster sees it.' : 'Slide to your number. Only the poster sees it.',
+      sHint:sv ? 'Your number. Only the poster sees it.' : 'Slide to your number. Only the poster sees it.' + (s.voteCount ? '' : ' An answer earns +' + PAY.answer + ' Taste.'),
       sendLabel:sv ? 'Send ' + callLabel(sv) : 'Send', sendOff:sv ? 'false' : 'true', onSendCall:() => this.vote(k, sv), onSlide:e => this.slide(e),
       hasResult:!!result, result, rows, ownNote, comments, cCount:comments.length,
       onSend:() => this.sendComment(k), onCKey:e => { if (e.key === 'Enter') this.sendComment(k); },
-      canCl:other && !pc.bought, clOn:s.closeted.indexOf(k) >= 0 ? 'true' : 'false', clLabel:s.closeted.indexOf(k) >= 0 ? 'In your eight' : 'Gotta have it', clMeta:s.closeted.indexOf(k) >= 0 ? 'Take out' : s.closeted.length + ' of ' + CL_MAX,
-      clAria:s.closeted.indexOf(k) >= 0 ? pc.title + ', in your eight. Tap to take it out.' : 'Gotta have it: ' + pc.title + '. ' + s.closeted.length + ' of ' + CL_MAX + ' places taken.', onCl:() => this.closet(k),
+      clNew:other && !pc.bought && !s.closeted.length, clHint:'Your eight picks make one outfit. People who open one of its pieces can see it.',
+      canCl:other && !pc.bought, clOn:s.closeted.indexOf(k) >= 0 ? 'true' : 'false', clLabel:s.closeted.indexOf(k) >= 0 ? 'In your outfit' : 'Gotta have it', clMeta:s.closeted.indexOf(k) >= 0 ? 'Take out' : s.closeted.length + ' of ' + CL_MAX,
+      clAria:s.closeted.indexOf(k) >= 0 ? pc.title + ', in your outfit. Tap to take it out.' : 'Gotta have it: ' + pc.title + '. ' + s.closeted.length + ' of ' + CL_MAX + ' places taken.', onCl:() => this.closet(k), fits:this.fitsOf(k), hasFits:this.fitsOf(k).length > 0, fitsMock:'Mockup: invented outfits.', hasMoreFits:this.fitsLeft(this.fitIds(k).length, this.fitsN(k)), moreLabel:'See more', moreAria:'See more outfits with this piece', onMoreFits:() => this.fitsMore(k),
       canCr:other && !!s.liked[k], crLabel:(n => n.length ? 'In ' + (n.length === 1 ? n[0].name : n.length + ' crates') : 'Add to a crate')(this.crOf(k)), onCr:() => this.crOpen(k),
       askOn:!other && !pc.sold, ask:this.askV(k),
       fa, fb, hasNote:!!note, note, cols};
@@ -2306,14 +2788,13 @@ class Component extends DCLogic {
     const posts = FEED.filter(k => P[k].by === id).map(k => this.tile(k));
     return {name:id, label:'@' + id + "'s closet", avUrl:BL(AVI[u.av]), avName:a.name, rar:a.rar, following:fol, followLabel:this.folLabel(id), fBg:fol ? '#FAFAF8' : '#141414', fFg:fol ? '#141414' : '#FAFAF8', onFollow:() => this.follow(id),
       founder:'Founding digger No. ' + three(u.no), s0:u.sz[0], s1:u.sz[1], s2:u.sz[2], taste:u.taste, sold:u.sold, count:posts.length, badges:u.badges.map(l => ({icon:badgeIcon(l), label:l})), posts,
-      crates:(UCR[id] || []).map(c => this.crCard(c, id)), hasCrates:(UCR[id] || []).length > 0};
+      crates:(UCR[id] || []).map(c => this.crCard(c, id)), hasCrates:(UCR[id] || []).length > 0,
+      fits:(UFITS[id] || []).map((f, i) => this.wfCard(f, id, i)), hasFits:(UFITS[id] || []).length > 0, fitsMock:'Mockup: invented fits.'};
   }
   meV() {
+    const rec = this.recOf();
     const s = this.s, r = rankOf(s.taste), a = AVS.find(x => x.id === s.myAv);
-    const badges = [];
-    if (s.voteCount) badges.push({icon:ICON.eye, label:'First Look ×' + s.voteCount});
-    if (!s.nu) badges.push({icon:ICON.print, label:'In print ×1'});
-    if (s.callCount >= 3) badges.push({icon:ICON.trend, label:'Trend spotter'});
+    const badges = this.badgesOf();
     const avatars = AVS.filter(x => s.unlocked[x.id]).map(x => { const w = s.myAv === x.id; return {url:BL(AVI[x.id]), name:x.name, rar:x.rar.toUpperCase(), wearing:w, line:w ? 'WEARING' : '', label:x.name + ', ' + x.rar + (w ? ', wearing' : ', tap to wear'), onClick:() => this.wear(x)}; });
     const more = AVS.length - avatars.length;
     const closet = s.posts.map(p => p.key).concat(s.nu ? [] : ['cardigan', 'flares']).map(k => this.tile(k));
@@ -2327,12 +2808,17 @@ class Component extends DCLogic {
     // Kept in wear: your worn marks, the pieces you passed on and the ones you took in. Counted, never estimated.
     const wears = Object.keys(s.worn).reduce((n, k) => n + s.worn[k], 0), passed = Object.keys(s.sold).length, taken = Object.keys(s.bought).length;
     const going = Object.keys(s.worn).filter(k => s.worn[k] > 0 && !s.sold[k]).length + passed + taken, all = 'Diggers together: ' + big(CAUSE.kept) + '.';
-    return {avUrl:BL(AVI[s.myAv]), avAlt:'Your avatar, ' + a.name, avName:a.name, rar:a.rar, rank:r.name, taste:s.taste, ladder,
+    // Progress shows your rank and the next one; the other ranks are a tap away.
+    const rungs = ladder.map((x, i) => Object.assign({}, x, {tag:i === r.i ? 'Your rank' : i === r.i + 1 ? 'Next' : '', hasTag:i === r.i || i === r.i + 1})).filter((x, i) => s.ladAll || i === r.i || i === r.i + 1);
+    return {avUrl:BL(AVI[s.myAv]), avAlt:'Your avatar, ' + a.name, avName:a.name, rar:a.rar, rank:r.name, taste:s.taste, ladder, rungs,
+      tasteLine:'Taste ' + s.taste + ' \u00b7 ' + r.name, openLabel:'Your avatar, ' + a.name + '. Taste ' + s.taste + ', ' + r.name + '. Open Progress.',
+      ladAll:!!s.ladAll, ladLabel:s.ladAll ? 'Show less' : 'All four ranks', onLadAll:() => this.set({ladAll:!this.s.ladAll}), canShare:this.cardKinds().indexOf('rank') >= 0, onShare:() => this.cardOpen('rank'),
       founder:'Founding digger No. ' + three(s.no), kept:{wears, passed, taken}, cause:CAUSE.line + ' ' + CAUSE.sub,
       keptLine:going ? 'You kept ' + going + (going === 1 ? ' piece' : ' pieces') + ' going. ' + all : 'Your first worn pic starts your count. ' + all,
       rankW:r.next ? ((s.taste - r.base) / (r.at - r.base) * 100).toFixed(1) + '%' : '100%', rankNext:r.next ? (r.at - s.taste) + ' Taste to ' + r.next + '. Post +' + PAY.post + ', answer +' + PAY.answer + ', a like you get +' + PAY.got + '.' : 'Top rank.',
       rule:'Taste comes from what you add: posts, answers, calls, and the likes you get. The likes you give are free. Never from spending, and it is never taken back.',
-      badges, avatars, avCount:avatars.length, avMore:more ? more + ' more to find. They unlock as you play.' : 'All ' + AVS.length + ' found.', closet, closetCount:closet.length, closetLabel:'Closet · ' + closet.length + (closet.length === 1 ? ' piece' : ' pieces'), closetEmpty:!closet.length, hasSizes:!s.nu, noBadges:!badges.length,
+      badges, avatars, avCount:avatars.length, avMore:more ? more + ' more to find. They unlock as you play.' : 'All ' + AVS.length + ' found.', closet, closetCount:closet.length, closetLabel:'Closet · ' + closet.length + (closet.length === 1 ? ' piece' : ' pieces'), closetEmpty:!closet.length, emptyLine:'Start with what you have on today. No need to add your whole closet. Your first post finds you an avatar.', onFirst:() => this.startPost(false, true), hasSizes:!s.nu, noBadges:!badges.length, hasAvatars:avatars.length > 1, hasBadges:badges.length > 0, hasKept:wears + passed + taken > 0, hasRec:rec.has, recLine:rec.line, recMarks:rec.marks, recAlt:rec.alt, recNote:rec.note, recUp:rec.up, recWait:rec.wait,
+      recMore:[rec.up, rec.wait].filter(Boolean).join(' '), hasRecMore:!!(rec.up || rec.wait),
       crates:s.crates.filter(c => c.shared).map(c => this.crCard(c, '')), hasCrates:s.crates.some(c => c.shared), cratesLabel:'Crates · ' + s.crates.filter(c => c.shared).length + ' shared'};
   }
   inboxV() {
@@ -2351,20 +2837,20 @@ class Component extends DCLogic {
     const toDig = () => { this.mark('run'); this.set({tab:'home', stack:[], sheet:null, post:null}); this.setFeed('daily'); };
     const runRow = !s.run ? [] : [it({key:'run', hasIcon:true, icon:ICON.cal, unread:!ib.run && !s.dig,
       text:s.dig ? 'Your run is ' + s.run + (s.run === 1 ? ' day.' : ' days.') : s.rest ? 'A rest day covers today for your ' + s.run + '-day run.' : 'Your ' + s.run + '-day run ends at midnight.',
-      sub:s.dig ? 'Kept for today. A new dig lands tomorrow at 9.' : (s.rest ? 'Answer and the rest day stays yours. ' : 'One worn pic of one piece keeps it. ') + 'Today\u2019s dig: ' + this.dg().title + '.',
+      sub:s.dig ? 'Kept for today. Tomorrow\u2019s dig opens at 9.' : (s.rest ? 'Answer and the rest day stays yours. ' : 'One worn pic of one piece keeps it. ') + 'Today\u2019s dig: ' + this.dg().title + '.',
       hasA:!s.dig, aLabel:'Answer', aBg:'#FF4F00', aFg:'#141414', a:toDig, hasDone:!!s.dig, done:'KEPT \u00b7 DAY ' + s.run})];
     // The private ask: the answers to yours land here, and a friend's ask waits here for one tap.
     const says = (n, t) => n ? n + (n === 1 ? ' says ' : ' say ') + t : '';
     const askRows = Object.keys(s.asks).map(k => { const a = s.asks[k], ids = Object.keys(a.said), n = ids.length, w = ids.filter(id => a.said[id].v === 'wear').length, key = 'asked-' + k, fw = a.to.length === 1 ? ' friend' : ' friends';
       return it({key, hasTh:true, th:th(k), unread:n > 0 && !ib[key], text:n ? n + ' of ' + a.to.length + fw + ' answered on your ' + this.piece(k).title + '.' : 'You asked ' + a.to.length + fw + ' about your ' + this.piece(k).title + '.',
-        sub:n ? [says(w, 'wear it'), says(n - w, 'swap a piece')].filter(Boolean).join(' \u00b7 ') : 'Only they see it. Their answers land here.', hasA:true, aLabel:'See answers', a:() => { this.mark(key); this.openDet(k); }}); });
+        sub:n ? [says(w, 'wear it'), says(n - w, 'swap a piece')].filter(Boolean).join(' \u00b7 ') : 'Only they see it. Their answers show up here.', hasA:true, aLabel:'See answers', a:() => { this.mark(key); this.openDet(k); }}); });
     const asker = ASK_IN.by, iSaid = s.askIn;
     const inRow = !this.isFriend(asker) ? [] : [it({key:'askin', hasAv:true, av:BL(AVI[U[asker].av]), unread:!ib.askin && !iSaid.v, text:'@' + asker + ' asks you about a fit.', sub:'\u201c' + ASK_IN.line + '\u201d',
       hasA:!iSaid.v, aLabel:'Answer', a:() => this.ansOpen(), hasDone:!!iSaid.v, done:iSaid.v ? 'YOU SAID \u00b7 ' + saidText(iSaid).toUpperCase() : ''})];
     return runRow.concat(askRows, inRow, [
       it({key:'issue', hasTh:true, th:th(mine.k), unread:!ib.issue, text:"You're in Issue " + ISSUE.no + ', page ' + this.myPage() + '.', sub:'Your ' + my.title + ' · ' + mine.kick + '.', hasA:true, aLabel:'See your page', aBg:'#FF4F00', aFg:'#141414', a:() => { this.mark('issue'); this.seePage(); }}),
-      it({key:'early', hasIcon:true, icon:ICON.trend, unread:!ib.early, text:'Called it. ' + EARLY.length + ' pieces you liked early made Issue ' + ISSUE.no + '.', sub:'You liked ' + early + ' before most people did.', hasA:!ib.early, aLabel:'Collect +' + (25 * EARLY.length) + ' Taste', a:() => this.collectEarly(), hasDone:!!ib.early, done:'COLLECTED · +' + (25 * EARLY.length) + ' TASTE'}),
-      it({key:'twin', hasAv:true, av:BL(AVI[U['cami.kicks'].av]), unread:!ib.twin && !tf, text:'Taste twin: @cami.kicks liked ' + twinN + ' of the pieces you liked.', sub:'Follow, and what they like lands in Following.', hasA:!tf, aLabel:'Follow', a:() => { this.mark('twin'); this.follow('cami.kicks'); }, hasB:true, bLabel:'Closet', b:() => { this.mark('twin'); this.push({t:'user', id:'cami.kicks'}); }, hasDone:tf, done:this.folLabel('cami.kicks').toUpperCase()}),
+      it({key:'early', hasIcon:true, icon:ICON.trend, unread:!ib.early, text:'Called it. ' + EARLY.length + ' of your eight made Issue ' + ISSUE.no + '.', sub:'You picked ' + early + ' before the Issue did.', hasA:!ib.early, aLabel:'Collect +' + (25 * EARLY.length) + ' Taste', a:() => this.collectEarly(), hasB:true, bLabel:'Your eight', b:() => this.go('likes'), hasDone:!!ib.early, done:'COLLECTED · +' + (25 * EARLY.length) + ' TASTE'}),
+      it({key:'twin', hasAv:true, av:BL(AVI[U['cami.kicks'].av]), unread:!ib.twin && !tf, text:'Taste twin: @cami.kicks liked ' + twinN + ' of the pieces you liked.', sub:'Follow to see what they like in Following.', hasA:!tf, aLabel:'Follow', a:() => { this.mark('twin'); this.follow('cami.kicks'); }, hasB:true, bLabel:'Closet', b:() => { this.mark('twin'); this.push({t:'user', id:'cami.kicks'}); }, hasDone:tf, done:this.folLabel('cami.kicks').toUpperCase()}),
       it({key:'comment', hasTh:true, th:th('cardigan'), unread:!ib.comment, text:'@cami.kicks commented on your Lilac mohair cardigan.', sub:'\u201cThose buttons. I\u2019d wear it every day.\u201d', hasA:true, aLabel:'Reply', a:() => { this.mark('comment'); this.openDet('cardigan'); }}),
       it({key:'likes', hasIcon:true, icon:ICON.heart, unread:!ib.likes, text:gotN + ' people liked your 70s cord flares.', sub:'3 of them follow you.', hasA:!ib.likes, aLabel:'Collect +' + gotN * PAY.got + ' Taste', a:() => this.collectGot('likes', gotN), hasB:true, bLabel:'View', b:() => this.openDet('flares'), hasDone:!!ib.likes, done:'COLLECTED \u00b7 +' + gotN * PAY.got + ' TASTE'}),
       it({key:'clikes', hasTh:true, th:th(myC.k), unread:!ib.clikes, text:myC.n + ' people liked your comment on the ' + this.piece(myC.k).title + '.', sub:'\u201c' + myC.text + '\u201d', hasA:!ib.clikes, aLabel:'Collect +' + myC.n * PAY.got + ' Taste', a:() => this.collectGot('clikes', myC.n), hasB:true, bLabel:'View', b:() => this.openDet(myC.k), hasDone:!!ib.clikes, done:'COLLECTED \u00b7 +' + myC.n * PAY.got + ' TASTE'}),
@@ -2437,8 +2923,9 @@ class Component extends DCLogic {
       hasSizes:c.sizes.length > 0, sizes:c.sizes.map(z => ({label:z, on:po.size === z, onClick:() => this.setPost({size:z})})),
       onPost:() => this.postIt(), code:po.code || '', doneScore:'Photo score ' + sum + '/9', tasteText:po.paid ? '+' + PAY.post + ' Taste for the post. Every like it gets pays +' + PAY.got + '.' : 'Today\u2019s post Taste is already yours. The likes it gets still pay.', itemPh:sph(0, false),
       onAnother:() => this.set({post:{step:'cat'}}),
-      themeKick:po.dig ? 'Today\u2019s dig' : 'This week\u2019s theme', themeTitle:(po.dig ? this.dg().title : NEXT.title) + '.',
-      themeSub:po.dig ? 'This post is your answer. Posted by ' + NEXT.by + ', it can be in Issue ' + NEXT.no + ' too.' : 'Post by ' + NEXT.by + ' to be in Issue ' + NEXT.no + '.',
+      themeKick:po.dig ? 'Today\u2019s dig' : po.fit ? 'Today\u2019s fit' : 'This week\u2019s theme', themeTitle:(po.dig ? this.dg().title : po.fit ? 'A piece you have on' : NEXT.title) + '.',
+      themeSub:po.dig ? 'This post is your answer. Posted by ' + NEXT.by + ', it can be in Issue ' + NEXT.no + ' too.' : po.fit ? 'It joins your closet and today\u2019s fit. Posted by ' + NEXT.by + ', it can be in Issue ' + NEXT.no + ' too.' : 'Post by ' + NEXT.by + ' to be in Issue ' + NEXT.no + '.',
+      isFit:po.step === 'done' && !!po.fit && !po.dig && !(CATS[po.cat] || {}).home, fitText:'It is in today\u2019s fit.',
       isDig:po.step === 'done' && !!po.dig, digText:'It is your answer to today\u2019s dig: ' + this.dg().title + '.',
       issueOn:po.issue !== false, onIssueTog:() => this.setPost({issue:po.issue === false}), issueChip:'Enter Issue ' + NEXT.no + ' · ' + NEXT.title,
       issueNote:'The week\u2019s likes and Never seen it pick the pages.',
@@ -2453,7 +2940,7 @@ class Component extends DCLogic {
       made:'Made by diggers, from their own closets.', coverPh:this.ph(cv, cv.slices.length - 1), strap:s.nu ? "Five pieces with a past. The week's likes picked them." : 'Six pieces with a past. You picked them.',
       hasYou:my > 0, stamp:"You're on page " + my, stampLabel:"You're on page " + my + '. Go to your page.', stampCls:s.stampShown ? '' : 'new',
       onStamp:() => { if (Date.now() - this.lastDrag > 300) this.iGo(my); },
-      kick:pg.kick, mine:!!pg.mine, notMine:!pg.mine, ph:this.ph(pc, pc.slices.length - 1), num:two(ip), of:'/ ' + two(n),
+      kick:pg.kick, mine:!!pg.mine, notMine:!pg.mine, canShare:inPage && !!pg.mine && this.cardKinds().indexOf('page') >= 0, onShare:() => { if (Date.now() - this.lastDrag > 300) this.cardOpen('page'); }, ph:this.ph(pc, pc.slices.length - 1), num:two(ip), of:'/ ' + two(n),
       hasFound:!!pc.found, found:pc.found || '',
       quote:pc.why ? '\u201c' + pc.why + '\u201d' : '', pAv:BL(AVI[av]), handle:'@' + pc.by, sub:pc.title + ' · ' + pc.size,
       openLabel:'Open the ' + pc.title + ' by @' + pc.by, open:() => { if (Date.now() - this.lastDrag > 300) this.push({t:'det', k:pg.k}); },
@@ -2490,14 +2977,10 @@ class Component extends DCLogic {
       pickLabel:"I'm " + a.name, onStart:() => this.set({wel:'show'}), onBack:() => this.set({wel:s.wel === 'av' ? 'show' : 'cover'}), onDemo:() => this.welDemo(), onPick:() => this.welPick()};
   }
   firstV() {
-    const s = this.s, f = s.first || {k:'halter', av:''}, pc = this.piece(f.k), a = AVS.find(x => x.id === f.av) || AVS.find(x => x.id === s.myAv);
+    const s = this.s, f = s.first || {k:'halter', av:''}, a = AVS.find(x => x.id === f.av) || AVS.find(x => x.id === s.myAv);
     const n = AVS.filter(x => s.unlocked[x.id]).length, found = !!f.av;
-    return {avUrl:BL(AVI[a.id]), title:found ? a.name + ' found.' : 'Your first like.', sub:'They turn up as you play. ' + n + ' of ' + AVS.length + '.',
+    return {avUrl:BL(AVI[a.id]), title:found ? a.name + ' found.' : 'Your first find.', sub:'They turn up as you dig. ' + n + ' of ' + AVS.length + '.' + (found ? ' Wear it from your closet.' : ''),
       shelf:AVS.map(x => ({url:BL(AVI[x.id]), cls:s.unlocked[x.id] ? '' : 'lk'})), shelfLabel:n + ' of ' + AVS.length + ' avatars found',
-      liked:'The ' + pc.title + ' waits in your Likes.', taste:'Liking is free. A First Look answer pays +' + PAY.answer + ', Called it +' + PAY.call + '.',
-      early:'You liked it on day one. If it makes Issue ' + NEXT.no + ', you called it.',
-      wearLabel:s.myAv === a.id ? 'See your likes' : 'Wear ' + a.name,
-      onWear:() => { if (s.myAv === a.id) { this.set({first:null}); this.go('likes'); return; } this.set({myAv:a.id, first:null}); this.toast('Wearing ' + a.name + '.', 'It covers your face on every cover you post.', BL(AVI[a.id])); },
       onKeep:() => this.set({first:null})};
   }
   // The end of Fresh: what today was. Seven marks: the days of this week the daily dig was answered, and the run in one line.
@@ -2509,10 +2992,17 @@ class Component extends DCLogic {
     const runLine = s.run ? s.run + '-day run. ' + (done ? 'Kept for today.' : s.rest ? 'A rest day covers today.' : 'Today\u2019s dig keeps it.') : 'No run yet. Today\u2019s dig starts one.';
     // Following only when it holds something still unseen; with none left the card sends you to post for the next Issue.
     const fol = FEED.filter(k => (s.follows[P[k].by] || this.twinOf(k)) && this.laneOn(k) && !s.liked[k] && !s.passed[k] && !s.bought[k]).length;
-    // What Taste opens here: from Scout on, one of tomorrow's eight shows tonight.
+    // What Taste opens here: from Scout on, one of tomorrow's pieces shows tonight.
     const sc = RANKS[1], ep = this.piece(this.tomorrow()), hasEarly = s.taste >= sc[1];
-    return {liked, looks, gain:'+' + Math.max(0, s.taste - s.t0), days, hasEarly, noEarly:!hasEarly, earlyLine:"Scouts see one of tomorrow's eight tonight. " + Math.max(0, sc[1] - s.taste) + ' Taste to go.',
-      early:{ph:this.ph(ep, 0), kick:"Early Fresh · 1 of tomorrow's 8", title:ep.title, label:'Early Fresh. ' + ep.title + ", one of tomorrow's eight. Open it.", open:() => this.openEarly()}, hasFollow:fol > 0, noFollow:fol === 0, followLabel:'See Following \u00b7 ' + fol, runLine, weekLabel:(s.run ? 'Your run is ' + s.run + (s.run === 1 ? ' day. ' : ' days. ') : 'No run yet. ') + (done ? 'Today is answered.' : 'Today\u2019s dig is still open.')};
+    // One button: the dig while it is open, then Following while it holds something, then the Issue. The rest waits in the fold.
+    const acts = [];
+    if (!done) acts.push({label:'Answer today\u2019s dig', go:() => this.setFeed('daily')});
+    if (fol > 0) acts.push({label:'See Following \u00b7 ' + fol, go:() => this.setFeed('following')});
+    acts.push({label:'Read Issue 12', go:() => this.setFeed('issue')});
+    if (fol === 0) acts.push({label:'Post for Issue 13', go:() => this.startPost()});
+    return {liked, looks, gain:'+' + Math.max(0, s.taste - s.t0), days, hasEarly, noEarly:!hasEarly, main:acts[0], others:acts.slice(1),
+      cls:s.endMore ? 'eopen' : '', moreOn:!!s.endMore, moreLabel:s.endMore ? 'Show less' : 'Your day and more', onMore:() => this.set({endMore:!this.s.endMore}), earlyLine:'At ' + sc[1] + " Taste you are a Scout and see one of tomorrow's pieces the night before. " + Math.max(0, sc[1] - s.taste) + ' Taste to go.',
+      early:{ph:this.ph(ep, 0), kick:'Early Fresh · from tomorrow', title:ep.title, label:'Early Fresh. ' + ep.title + ", one of tomorrow's pieces. Open it.", open:() => this.openEarly()}, hasFollow:fol > 0, noFollow:fol === 0, followLabel:'See Following \u00b7 ' + fol, runLine, weekLabel:(s.run ? 'Your run is ' + s.run + (s.run === 1 ? ' day. ' : ' days. ') : 'No run yet. ') + (done ? 'Today is answered.' : 'Today\u2019s dig is still open.')};
   }
 
   tourV(t) { const n = TOUR[t] ? t : 1; return {count:n + ' OF 5', kick:n + ' OF 5 \u00b7 ' + TOUR[n][0], say:TOUR[n][1], onSkip:() => this.tourEnd()}; }
@@ -2521,7 +3011,9 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.s;
-    const d = this.deck(), fresh = s.feed === 'fresh', follow = s.feed === 'following', isIssue = s.feed === 'issue', isDaily = s.feed === 'daily', tk = d[0], uk = d[1];
+    const d = this.deck(), fresh = s.feed === 'fresh', follow = s.feed === 'following', isIssue = s.feed === 'issue', isDaily = s.feed === 'daily', tk = d[0], uk = d[1], newN = fresh ? d.filter(k => this.isNew(k)).length : 0;
+    // The morning opener: the first look at Fresh on a new day. One card with the true count of new pieces, then the feed.
+    const mornOn = !!s.morn && fresh && !!tk && !s.wel;
     const top = tk ? this.card(tk, s.pi) : this.card('halter', 0), under = uk ? this.card(uk, 0) : this.card('halter', 0);
     const st = s.stack[s.stack.length - 1] || null, t = st ? st.t : '';
     const dx = s.dx, dy = s.dy, mag = Math.min(1, Math.abs(dx) / 90);
@@ -2529,8 +3021,9 @@ class Component extends DCLogic {
     const names = {likes:'likes', inbox:'inbox', profile:'closet'};
     const nc = s.crates.length;
     // The walk-through shows only where its step fits, and never over a sheet, the welcome or a picture open full screen.
-    const tw = this.tourAt(), quiet = !s.wel && !s.first && !s.sheet && !s.crSheet && !s.clSheet && !s.dgSheet && !s.askSheet && !s.ansSheet && !s.tqSheet && !this.zoomUp(), rest = !s.fly && dx === 0 && dy === 0;
-    const tCard = quiet && s.tab === 'home' && fresh && !st && !!tk && (tw === 1 || tw === 2 || tw === 4), tDet = quiet && tw === 3 && t === 'det';
+    const tw = this.tourAt(), quiet = !s.wel && !s.first && !s.sheet && !s.crSheet && !s.clSheet && !s.fitSheet && !s.wfSheet && !s.dgSheet && !s.askSheet && !s.ansSheet && !s.tqSheet && !this.zoomUp(), rest = !s.fly && dx === 0 && dy === 0;
+    const tCard = quiet && s.tab === 'home' && fresh && !st && !!tk && !mornOn && (tw === 1 || tw === 2 || tw === 4), tDet = quiet && tw === 3 && t === 'det';
+    const folAny = Object.keys(s.follows).some(id => s.follows[id]);
     const metas = {likes:s.likeOrder.length + (s.likeOrder.length === 1 ? ' piece' : ' pieces') + (nc ? ' · ' + nc + (nc === 1 ? ' crate' : ' crates') : ''), profile:'Taste ' + s.taste + ' · ' + rankOf(s.taste).name};
     return {
       isHome:s.tab === 'home', notHome:s.tab !== 'home', isLikes:s.tab === 'likes', isInbox:s.tab === 'inbox', isProfile:s.tab === 'profile',
@@ -2539,31 +3032,37 @@ class Component extends DCLogic {
       issueNew:!s.issueSeen, issueLabel:s.issueSeen ? 'Issue' : 'Issue, new', isIssue, notIssue:!isIssue, isDeck:!isIssue && !isDaily, iss:this.issV(), day:this.dayV(),
       feedDaily:isDaily, isDaily, onDaily:() => this.setFeed('daily'), dailyNew:!s.digSeen, dailyLabel:s.digSeen ? 'Daily dig' : 'Daily dig, new', dg:this.digV(), dgOn:!!s.dgSheet, dgs:this.dgsV(), askOn:!!s.askSheet, aks:this.aksV(), ansOn:!!s.ansSheet, ans:this.ansV(), tqOn:!!s.tqSheet, tq:this.tqV(), tqr:this.tqrV(),
       iDown:e => this.iDown(e), iUp:e => this.iUp(e), iCancel:() => { this.isw = null; },
-      hasTop:!!tk, hasUnder:!!uk, top, under, endFresh:!tk && fresh, endFollow:!tk && follow, hasPassed:Object.keys(s.passed).length > 0, bringBack:() => this.set({passed:{}, pi:0}),
+      hasTop:!!tk && !mornOn, hasUnder:!!uk && !mornOn, top, under,
+      mornOn, mo:{kick:'Fresh \u00b7 ' + DAYS[(new Date().getDay() + 6) % 7], n:newN ? String(newN) : '', hasNum:newN > 0, head:newN ? 'new since yesterday.' : 'A new day.',
+        line:s.dig ? 'Today\u2019s dig is answered.' : 'Today\u2019s dig: ' + this.dg().title + '.', go:() => this.set({morn:false})},
+      endFresh:!tk && fresh, endFollow:!tk && follow, folMeta:folAny ? 'Following \u00b7 all seen' : 'Following', folHead:folAny ? 'Nothing new from people you follow.' : 'You don\u2019t follow anyone yet.',
+      folBody:folAny ? 'To follow another closet, open any piece and tap Follow. Its new posts show up here.' : 'Follow a closet and its new posts show up here.',
+      folNone:!tk && follow && !folAny, folKick:'Closets to start with', fol3:!tk && follow && !folAny ? this.folOffer() : [], hasPassed:Object.keys(s.passed).length > 0, bringBack:() => this.set({passed:{}, pi:0}),
       cardTf:'translate(' + dx + 'px, ' + (dy > 0 ? dy * 0.3 : dy) + 'px) rotate(' + (dx * 0.05) + 'deg)', cardTr:s.trans,
       underTf:'scale(' + (s.fly ? 1 : 0.95 + 0.05 * mag) + ')',
       likeOp:String(clamp(dx / 90, 0, 1)), passOp:String(clamp(-dx / 90, 0, 1)), detOp:String(Math.abs(dx) < 60 ? clamp(-dy / 90, 0, 1) : 0),
       dDown:e => this.dDown(e), dMove:e => this.dMove(e), dUp:e => this.dUp(e), pDown:e => this.pDown(e), pMove:e => this.pMove(e), pUp:e => this.pUp(e), pCancel:e => this.pUp(e),
       prevPhoto:() => this.flip(-1), nextPhoto:() => this.flip(1), openTop:() => { if (Date.now() - this.lastDrag > 300 && tk) this.openDet(tk); },
       onPass:() => this.commit('pass'), onLike:() => this.commit('like'), onDetails:() => { if (tk) this.openDet(tk); },
-      coachOn:s.nu && !s.firstDone && fresh && !!tk && !s.fly && dx === 0 && dy === 0 && (!tw || tw === 4),
+      coachOn:s.nu && !s.firstDone && fresh && !!tk && !mornOn && !s.fly && dx === 0 && dy === 0 && (!tw || tw === 4),
       tourBand:tCard || tDet, tourMap:quiet && tw === 5 && s.tab === 'home' && !st && (fresh || follow), tr:this.tourV(tw), tm:this.tourMapV(),
       tmk1:tCard && tw === 1 && rest, tmk2:tCard && tw === 2 && rest, tmk3:tDet, tmk4:tCard && tw === 4 && rest && !(s.nu && !s.firstDone),
       welOn:!!s.wel, wel:this.welV(), firstOn:!!s.first, fl:this.firstV(), replay:() => this.replay(), offersEmpty:s.threadOrder.filter(k => s.threads[k]).length === 0,
-      hintText:s.nu && !s.firstDone && fresh && tk ? 'SWIPE RIGHT TO LIKE · TAP TO FLIP' : !tk ? '' : s.hint && fresh && d.length === 8 ? 'TAP TO FLIP · SWIPE UP FOR MORE' : fresh ? d.length + " OF 8 LEFT IN TODAY'S FRESH" : d.length + ' FROM PEOPLE YOU FOLLOW',
+      hintText:mornOn ? '' : s.nu && !s.firstDone && fresh && tk ? 'SWIPE RIGHT TO LIKE · TAP TO FLIP' : !tk ? '' : s.hint && fresh && d.length === this.fresh().length ? 'TAP TO FLIP · SWIPE UP FOR MORE' : fresh ? (newN ? newN + ' NEW TODAY' : d.length + ' FROM EARLIER DAYS') : d.length + ' FROM PEOPLE YOU FOLLOW',
       dfilters:(on => LANES.map(x => ({label:x[1], icon:x[2], pressed:on.indexOf(x[0]) >= 0 ? 'true' : 'false', onClick:() => this.setDef(x[0])})))(this.dOn()),
       dfNames:LANES.filter(x => this.dOn().indexOf(x[0]) >= 0).map(x => x[1]).join(' · '),
       filters:(on => LANES.map(x => ({label:x[1], icon:x[2], pressed:on.indexOf(x[0]) >= 0 ? 'true' : 'false', onClick:() => this.lane(x[0])})))(this.lanesOn()),
       likes:s.likeOrder.map(k => this.tile(k, true)), likesEmpty:s.likeOrder.length === 0, hasLikes:s.likeOrder.length > 0,
       crates:s.crates.map(c => this.crCard(c, '')), crHead:nc ? 'Crates · ' + nc : 'Crates · sort your likes into sets', crNew:() => this.crOpen(''),
-      ovCrate:t === 'crate', cr:this.crV(t === 'crate' ? st : {id:'', by:''}), crsOn:!!s.crSheet, crs:this.crsV(), cl:this.clV(), cqOn:!!s.clSheet, cq:this.cqV(),
-      inbox:this.inboxV(), me:this.meV(), offers:this.offersV(), notInbox:s.tab !== 'inbox',
+      ovCrate:t === 'crate', cr:this.crV(t === 'crate' ? st : {id:'', by:''}), crsOn:!!s.crSheet, crs:this.crsV(), cl:this.clV(), eye:this.eyeV(), cqOn:!!s.clSheet, cq:this.cqV(), obOn:!!s.fitSheet, ob:this.obV(), wf:this.wfV(), wfOn:!!s.wfSheet, wfs:this.wfsV(),
+      inbox:this.inboxV(), me:this.meV(), offers:this.offersV(), notInbox:s.tab !== 'inbox', hasMeta:s.tab !== 'inbox' && s.tab !== 'profile',
+      pfCloset:s.pfTab !== 'progress', pfProgress:s.pfTab === 'progress', onPfCloset:() => this.set({pfTab:'closet'}), onPfProgress:() => this.set({pfTab:'progress'}),
       ibAct:s.ibTab !== 'offers', ibOff:s.ibTab === 'offers', onIbAct:() => this.set({ibTab:'activity'}), onIbOff:() => this.set({ibTab:'offers'}), offersLabel:offUnread ? 'Offers · ' + offUnread : 'Offers',
       curHome:s.tab === 'home' ? 'page' : 'false', curLikes:s.tab === 'likes' ? 'page' : 'false', curInbox:s.tab === 'inbox' ? 'page' : 'false', curProfile:s.tab === 'profile' ? 'page' : 'false',
       goHome:() => this.go('home'), goLikes:() => this.go('likes'), goInbox:() => this.go('inbox'), goProfile:() => this.go('profile'), startPost:() => this.startPost(),
       dotOn:!s.inboxSeen, inboxLabel:s.inboxSeen ? 'Inbox' : 'Inbox, new',
       detTf:s.pull ? 'translateY(' + s.pull + 'px)' : 'none', detTr:s.pullTr || 'none',
-      zoomOn:this.zoomUp(), zm:this.zmV(),
+      zoomOn:this.zoomUp(), zm:this.zmV(), scd:this.cardV(),
       ovDet:t === 'det', ovUser:t === 'user', ovThr:t === 'thr', thr:this.thrV(t === 'thr' ? st.k : 'cardigan'), ovPost:t === 'post' && !!s.post,
       det:this.detV(t === 'det' ? st.k : 'halter'), usr:this.usrV(t === 'user' ? st.id : 'rosie.finds'),
       pf:this.pfV(s.post || {step:'cat'}),
@@ -2572,7 +3071,8 @@ class Component extends DCLogic {
       sheetOn:!!s.sheet, sh:this.shV(s.sheet || {mode:'offer', k:'halter', to:'', amt:'', phase:'edit', sent:0, counter:0, total:0}), closeSheet:() => this.set({sheet:null}),
       vfDown:e => this.vfDown(e), vfMove:e => this.vfMove(e), vfUp:() => this.vfUp(), vfKey:e => this.vfKey(e),
       toastOn:!!s.toast, toast:s.toast || {text:'', sub:'', av:'', hasAv:false},
-      popOn:!!s.pop, pop:s.pop, popCls:s.tab === 'home' && !s.stack.length && !isIssue && !isDaily ? 'fly' : ''
+      popOn:!!s.pop, pop:s.pop, popCls:s.tab === 'home' && !s.stack.length && !isIssue && !isDaily ? 'fly' : '',
+      popFly:!!s.pop && s.tab === 'home' && !s.stack.length && !isIssue && !isDaily, popTop:!!s.pop && !(s.tab === 'home' && !s.stack.length && !isIssue && !isDaily), toastCls:tCard || tDet ? 'low' : ''
     };
   }
 }

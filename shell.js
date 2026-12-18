@@ -47,6 +47,8 @@
     if (s.first) { a.set({first: null}); return true; }
     if (s.wel) { if (s.wel === 'av') { a.set({wel: 'cover'}); return true; } return false; }
     if (s.zoom && typeof a.zoomUp === 'function' && a.zoomUp()) { a.zoomClose(); return true; } // a picture open full screen
+    if (s.fitSheet) { a.set({fitSheet: null}); return true; }
+    if (s.wfSheet) { a.set({wfSheet: null}); return true; }
     if (s.clSheet) { a.set({clSheet: null}); return true; }
     if (s.crSheet) { a.set({crSheet: null, crName: ''}); return true; }
     if (s.tqSheet) { a.set({tqSheet: ''}); return true; }
