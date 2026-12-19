@@ -47,12 +47,18 @@
     if (s.first) { a.set({first: null}); return true; }
     if (s.wel) { if (s.wel === 'av') { a.set({wel: 'cover'}); return true; } return false; }
     if (s.zoom && typeof a.zoomUp === 'function' && a.zoomUp()) { a.zoomClose(); return true; } // a picture open full screen
+    if (s.card && typeof a.cardClose === 'function') { a.cardClose(); return true; } // the share card
     if (s.fitSheet) { a.set({fitSheet: null}); return true; }
     if (s.wfSheet) { a.set({wfSheet: null}); return true; }
+    if (s.ofb) { a.set({ofb: null}); return true; }
+    if (s.ofSheet) { a.set({ofSheet: null}); return true; }
     if (s.clSheet) { a.set({clSheet: null}); return true; }
     if (s.crSheet) { a.set({crSheet: null, crName: ''}); return true; }
     if (s.tqSheet) { a.set({tqSheet: ''}); return true; }
     if (s.ansSheet) { a.set({ansSheet: null}); return true; }
+    if (s.ofAns) { a.set({ofAns: null}); return true; }
+    if (s.emSheet) { a.set({emSheet: null}); return true; }
+    if (s.lkSheet) { a.set({lkSheet: null}); return true; }
     if (s.askSheet) { a.set({askSheet: null}); return true; }
     if (s.dgSheet) { a.set({dgSheet: false}); return true; }
     if (s.sheet) { a.set({sheet: null}); return true; }
